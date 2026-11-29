@@ -1,5 +1,16 @@
 # Evidence and claim labels
 
+## 2026-11-29 — gen5: native xaxc batches in transactions
+
+[Acceptance](evidence/native-batches-20261129.json): with the pinned Windows seed, the batch
+`R 572f683e…1587` / `F0` / `const N0 41`, sent as hex through `xax_transaction` (and `xax_construct`) on
+`native/xax-mcp-seed.xax`, publishes the same store byte for byte as the `XAXEDIT1` record from XAX's
+`compiler/integration/mcp/chain.py` (root `8c01664c…1e97`), and `xax_execute` then exits 41: EXECUTED. Stale,
+all-zero-root, malformed and non-record inputs fail closed with the store unchanged: EXECUTED. Gen5 is gen4 plus
+two verified batches ([contract](NATIVE_BATCHES_20261129.md)); the server, snapshot and provenance were rebuilt
+twice with identical bytes. XAX#270's suite passed 43 / skipped 2 against gen5. The CI session and timeout steps
+were NOT RUN locally (they need PowerShell 7). The tool descriptions still name only `XAXEDIT1`.
+
 ## 2026-11-29 — XAX no longer holds copies of these programs
 
 [MrxSiN/XAX#270](https://github.com/MrxSiN/XAX/pull/270) deletes XAX's stale gen0 copies in

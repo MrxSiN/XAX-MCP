@@ -1,0 +1,95 @@
+R 954324897d4b7306f943a6e6647080d6a918c5cc36fc013cc3171324e0fdd234
+F0
+define @record_kind
+(T0,T1,T2,T3,T3)->(T3,T0,T1,T2)
+B0(P0:T0,P1:T1,P2:T2,P3:T3,P4:T3)
+N0 sub.wrap P4 P3 -> T3
+N1 constant 8 -> T3
+N2 int.compare N0 N1 -> T4 [1]
+N3 constant 0 -> T3
+N4 constant 0 -> T3
+cbr N2 B1(P0,P1,P2,P3,P4,N3) B2(P0,P1,P2,P3,P4,N4)
+B1(P5:T0,P6:T1,P7:T2,P8:T3,P9:T3,P10:T3)
+N5 constant 0 -> T3
+N6 add.wrap P8 N5 -> T3
+N7 checked.load.bits.le P5 N6 P7 -> T5,T2 [1,1]
+N8 int.zero.extend N7 -> T3
+N9 constant 88 -> T3
+N10 bit.xor N8 N9 -> T3
+N11 constant 0 -> T3
+N12 bit.or N11 N10 -> T3
+N13 constant 1 -> T3
+N14 add.wrap P8 N13 -> T3
+N15 checked.load.bits.le P5 N14 N7.R1 -> T5,T2 [1,1]
+N16 int.zero.extend N15 -> T3
+N17 constant 65 -> T3
+N18 bit.xor N16 N17 -> T3
+N19 bit.or N12 N18 -> T3
+N20 constant 2 -> T3
+N21 add.wrap P8 N20 -> T3
+N22 checked.load.bits.le P5 N21 N15.R1 -> T5,T2 [1,1]
+N23 int.zero.extend N22 -> T3
+N24 constant 88 -> T3
+N25 bit.xor N23 N24 -> T3
+N26 bit.or N19 N25 -> T3
+N27 constant 3 -> T3
+N28 add.wrap P8 N27 -> T3
+N29 checked.load.bits.le P5 N28 N22.R1 -> T5,T2 [1,1]
+N30 int.zero.extend N29 -> T3
+N31 constant 69 -> T3
+N32 bit.xor N30 N31 -> T3
+N33 bit.or N26 N32 -> T3
+N34 constant 4 -> T3
+N35 add.wrap P8 N34 -> T3
+N36 checked.load.bits.le P5 N35 N29.R1 -> T5,T2 [1,1]
+N37 int.zero.extend N36 -> T3
+N38 constant 68 -> T3
+N39 bit.xor N37 N38 -> T3
+N40 bit.or N33 N39 -> T3
+N41 constant 5 -> T3
+N42 add.wrap P8 N41 -> T3
+N43 checked.load.bits.le P5 N42 N36.R1 -> T5,T2 [1,1]
+N44 int.zero.extend N43 -> T3
+N45 constant 73 -> T3
+N46 bit.xor N44 N45 -> T3
+N47 bit.or N40 N46 -> T3
+N48 constant 6 -> T3
+N49 add.wrap P8 N48 -> T3
+N50 checked.load.bits.le P5 N49 N43.R1 -> T5,T2 [1,1]
+N51 int.zero.extend N50 -> T3
+N52 constant 84 -> T3
+N53 bit.xor N51 N52 -> T3
+N54 bit.or N47 N53 -> T3
+N55 constant 7 -> T3
+N56 add.wrap P8 N55 -> T3
+N57 checked.load.bits.le P5 N56 N50.R1 -> T5,T2 [1,1]
+N58 int.zero.extend N57 -> T3
+N59 constant 49 -> T3
+N60 bit.xor N58 N59 -> T3
+N61 bit.or N54 N60 -> T3
+N62 constant 0 -> T3
+N63 int.compare N61 N62 -> T4 [1]
+N64 int.zero.extend N63 -> T3
+N65 constant 82 -> T3
+N66 bit.xor N8 N65 -> T3
+N67 constant 32 -> T3
+N68 bit.xor N16 N67 -> T3
+N69 bit.or N66 N68 -> T3
+N70 constant 0 -> T3
+N71 int.compare N69 N70 -> T4 [1]
+N72 int.zero.extend N71 -> T3
+N73 bit.or N64 N72 -> T3
+ret N73 P5 P6 N57.R1
+B2(P11:T0,P12:T1,P13:T2,P14:T3,P15:T3,P16:T3)
+N74 constant 0 -> T3
+ret N74 P11 P12 P13
+T0 form2 ed7f465bd391df681fba3366051d89f1cf6dbd0fa4983971d7bb14a55f889d29
+T1 form4 90131901056757316b5096155d259696ddb062b0168afd8aa30e80668f40fed3
+T2 form3 2b2704e5644b2a600cc1c05f91f133f54c03637cddb3aaf658a635fff068bd0a
+T3 bits32
+T4 bits1
+T5 bits8
+
+end
+
+replace F153 @record_kind

@@ -1,5 +1,9 @@
 # Current tool surface — 0.10.0
 
+Since 2026-11-29 the default server is gen5: gen4's tools, with `xax_construct` and `xax_transaction` also accepting a
+native xaxc batch ([contract](NATIVE_BATCHES_20261129.md)). The tool schemas are unchanged, so their descriptions
+still name only `XAXEDIT1`.
+
 Since 2026-11-15 the default server is gen4: gen3's tools, with `xax_build` and `xax_construct` also covering
 android-libxposed module stores ([contract](NATIVE_ANDROID_LIBXPOSED_20261115.md)). The tool schemas are unchanged.
 
@@ -15,14 +19,15 @@ stores are source. Every tool rejects unsupported properties. Rights come from h
 | `xax_capabilities` | `{}` | Identity, pinned compiler contract, target/input/result modes, rights, limits and maturity |
 | `xax_workspace` | `{}` | Describe the single host workspace, root, bytes, first function CID |
 | `xax_query` | `{}` | Same bounded native inspection; first function is CID-ordered, not necessarily entry |
-| `xax_construct` | `{"record":"<hex XAXEDIT1>"}` | Native exact-root edit, candidate verification, atomic publication |
-| `xax_transaction` | `{"record":"<hex XAXEDIT1>"}` | Same verified transaction path |
+| `xax_construct` | `{"record":"<hex XAXEDIT1 record or xaxc batch>"}` | Native exact-root edit, candidate verification, atomic publication |
+| `xax_transaction` | `{"record":"<hex XAXEDIT1 record or xaxc batch>"}` | Same verified transaction path |
 | `xax_build` | `{}` | Native resolve/build current source; exact root, artifact byte count and provenance hex |
 | `xax_execute` | Optional `stdin_hex`, `args` | Rebuild current authorized artifact; binary stdin + EOF, argv excluding argv[0], separate exact byte streams and actual resources in AppContainer/job |
 | `xax_result` | Schema-described handle request | Unsupported; fails closed |
 
 `record` is hexadecimal transport capped by the schema and native request bounds. Every public mutation must carry
-a nonzero exact expected root; native edit checks freshness. Upstream defines `XAXEDIT1`; the adapter does not
+a nonzero exact expected root (for a batch, its `R` line); native edit checks freshness. Upstream defines `XAXEDIT1`
+and the batch form; the server only checks the first bytes (`XAXEDIT1` or `R `) and does not
 implement graph semantics. No JSON `xax-construct-v1` decoder is needed or supported in this preview.
 
 Queries inspect at most 65,536 native bytes. No generic graph queries, paging, scoped workspace lifecycle or monotonic
