@@ -1,0 +1,19 @@
+{
+  "schema": "xax-mcp-evidence-v1",
+  "date": "2026-11-29",
+  "claim": "Committing native/xax-mcp-seed.exe would not make XAX's test_sandbox_runs_the_seed_artifact pass: that test drives the retired gen0 launcher interface",
+  "label": "EXECUTED",
+  "host": "Windows 11 Pro x86-64",
+  "compiler": {"path": "compiler/bootstrap/windows/xaxc-windows-x86_64.exe at XAX acd4046", "sha256": "b9a1ba463001559caa26efc68a275cf8694be7cecb419a29dd361b40735225eb"},
+  "seed_build": {"source": "native/xax-mcp-seed.xax", "steps": "xaxc resolve, xaxc build, twice", "bytes": 1536,
+                 "sha256": "aab09c859b4ca45610176ad1dff2a63dc98b2315dcb007f4e7711162e2e3d4d3", "deterministic": true},
+  "launcher": {"path": "native/xax-mcp-sandbox.exe", "sha256": "e7fa76775dcbe9ad8070976900fef7d6de00aebe7314a388c81d44796b4b3a2b"},
+  "runs": [
+    {"as": "XAX test_native_stdio.py test_sandbox_runs_the_seed_artifact (launcher seed.exe work, empty work directory)",
+     "launcher_exit": 7, "meaning": "launcher_setup_failed: execute-stdin.bin and execute-argv.bin are missing", "test_would": "fail (asserts exit 0)"},
+    {"as": "work directory with an empty execute-stdin.bin and UTF-16 execute-argv.bin \"prog.exe\"",
+     "launcher_exit": 0, "sandbox_result_bytes": 64, "child_exit_code": 40, "flags": 0, "stdout_bytes": 0, "stderr_bytes": 0,
+     "test_would": "still fail (asserts a 16-byte sandbox-result.bin)"}
+  ],
+  "decision": "native/xax-mcp-seed.exe stays uncommitted (removed in 569bd9b as unused). The seed's confined execution is covered through the server by test_native_compiler_chain_over_stdio (xax_execute exit 41) and the CI step 'Accept native xaxc batches through the native server'."
+}
