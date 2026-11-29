@@ -17,3 +17,8 @@ No new application implementation or bootstrap in another programming language i
 native executables and compare transport files with operating-system shell commands; that orchestration is
 outside the application/runtime path and is disclosed. Do not treat smoke replay as semantic verification,
 full protocol conformance or completion of the release security gate.
+
+Note, 2026-11-29: [MrxSiN/XAX#270](https://github.com/MrxSiN/XAX/pull/270) removes the upstream copies in
+`compiler/integration/mcp/programs/`; XAX's tests there now read this repository's committed stores, PE and
+`schemas/tools-v2.json` ([evidence](../evidence/xax-integration-tests-own-stores-20261129.json)). The Python test
+helpers (`chain.py`, `bench.py`, `fingerprint.py`) are still upstream.
