@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-29",
+  "supplements": "native-batches-20261129.json (its 'NOT RUN' row for the PowerShell 7 steps stays as recorded)",
+  "host": "Windows 11 Pro 10.0.26300, PowerShell 7.7.0, pinned Windows seed from native/xax-dependency.json",
+  "source": "windows-native job steps of .github/workflows/ci.yml at the docs-seed-exe-uncommitted head (includes the gen5 batch step)",
+  "steps": [
+    {"what": "transaction replays, native probes, two byte-identical builds of each executor", "label": "EXECUTED", "observed": "46 base + 19 increment exact-root edits verified"},
+    {"what": "android-libxposed replay/build/construct/stale rejection", "label": "EXECUTED", "observed": "4 records replayed, all checks match"},
+    {"what": "native batch acceptance", "label": "EXECUTED", "observed": "2 records replayed; batch and XAXEDIT1 publish the same store; execute exits 41; refusals leave the store unchanged"},
+    {"what": "native session/confinement checks", "label": "EXECUTED", "observed": "92 request/response checks, isolated directories, publication verification, crash lease recovery"},
+    {"what": "wall timeout and launcher-termination cleanup", "label": "EXECUTED", "observed": "worker alive before termination, did not survive it; no metadata published; stdin removed; cleanup observed in 7 ms"},
+    {"what": "preview ZIP packaging", "label": "NOT RUN", "reason": "needs the CI .xax-upstream checkout; hosted CI runs it"}
+  ],
+  "release_ready": false
+}
