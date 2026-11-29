@@ -1,5 +1,17 @@
 # Evidence and claim labels
 
+## 2026-11-29 — XAX no longer holds copies of these programs
+
+[MrxSiN/XAX#270](https://github.com/MrxSiN/XAX/pull/270) deletes XAX's stale gen0 copies in
+`compiler/integration/mcp/programs/` (server, sandbox, seed, seed snapshot, tool-schemas v1). The
+byte-identity row in the 0.8.0 section below was true at tooling commit `7ed308f` and is kept as history; it is
+no longer current. This repository's `native/` stores are the only authoritative programs (the default server is
+gen4, see [NATIVE.md](NATIVE.md)). XAX's `compiler/integration/mcp/tests` now check this repository's committed
+`native/xax-mcp-native.exe`, `native/xax-mcp-native-snapshot.xax`, `native/xax-mcp-seed.xax` and
+`schemas/tools-v2.json` and expect gen4 behaviour: EXECUTED at XAX `a092e81` against `abc12e4`, 41 passed /
+4 skipped without a compiler and 43 passed / 2 skipped with the pinned Windows seed
+([record](evidence/xax-integration-tests-own-stores-20261129.json)).
+
 ## 2026-11-13 — native JVM mutation preview
 
 [Acceptance](evidence/native-jvm-mutation-20261113.json) binds native exact-root

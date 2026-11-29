@@ -1,5 +1,11 @@
 # Compatibility matrix
 
+2026-11-29: XAX no longer carries copies of the MCP programs ([MrxSiN/XAX#270](https://github.com/MrxSiN/XAX/pull/270)).
+The `compiler/integration/mcp/programs` sentence in the 0.8.0 section is history. This repository's `native/`
+stores are the only authoritative programs, and XAX's `compiler/integration/mcp/tests` check this repository's
+committed PE, snapshot, seed and `schemas/tools-v2.json`
+([evidence](evidence/xax-integration-tests-own-stores-20261129.json)).
+
 2026-11-11 experimental checkpoint: [candidate-only checks](NATIVE_CANDIDATE_20261111.md)
 exercise modern `2026-07-28` per-request metadata and legacy handshakes for
 `2024-11-05`, `2025-03-26`, `2025-06-18` and `2025-11-25`. Discovery/cache fields

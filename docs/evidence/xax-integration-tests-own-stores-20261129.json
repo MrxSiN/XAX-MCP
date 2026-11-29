@@ -1,0 +1,25 @@
+{
+  "schema": "xax-mcp-evidence-v1",
+  "date": "2026-11-29",
+  "claim": "XAX's integration/mcp STDIO tests read this repository's committed PE, snapshot, seed and tools-v2 schemas, not copies in XAX",
+  "label": "EXECUTED",
+  "xax_change": "MrxSiN/XAX#270 (branch mcp-tests-gen4), open when recorded",
+  "xax_commit": "a092e81c8f1efa22beb67795ce59857a59992397",
+  "xax_mcp_commit": "abc12e43150befffe32a1f3957e2b9d984e8fb8c",
+  "host": "Windows 11 Pro x86-64, Python 3.12.10, pytest 9.1.1",
+  "inputs": {
+    "native/xax-mcp-native.exe": "45deeda9e86fd674fe787abce5b6c268ef7f0b8cc80481a16f816ba7472783ca",
+    "native/xax-mcp-native-snapshot.xax": "09be7d2e97e9cc6bce792ad8fbb14b94e5a3dfc1a9b9d2af291bd52169a7ef90",
+    "native/xax-mcp-seed.xax": "25db5e19257e81e99a79e1b0311b65c8f534507ced0607ad4c5e2f0a81821532",
+    "schemas/tools-v2.json": "705494278188aa5bd0c6eeb3b0a112fe76e33d876de83a404c528ed66a292d37"
+  },
+  "compiler": {
+    "path": "compiler/bootstrap/windows/xaxc-windows-x86_64.exe at XAX acd4046 (the native/xax-dependency.json pin)",
+    "sha256": "b9a1ba463001559caa26efc68a275cf8694be7cecb419a29dd361b40735225eb"
+  },
+  "runs": [
+    {"env": "XAX_MCP_HOME only", "passed": 41, "skipped": 4},
+    {"env": "XAX_MCP_HOME, XAX_MCP_TEST_COMPILER=pinned seed, XAX_NATIVE_SRC=XAX compiler/src", "passed": 43, "skipped": 2,
+     "skips": ["needs the mcp 2.x SDK client", "the committed executor and seed PEs are not in XAX_MCP_HOME/native"]}
+  ]
+}
