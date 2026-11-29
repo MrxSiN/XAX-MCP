@@ -1,5 +1,9 @@
 # XAX-MCP
 
+2026-11-29: the default server is now gen5. `xax_transaction` and `xax_construct` also accept a native xaxc
+batch (`R <root CID>`, `F<n>`, edits) as well as an `XAXEDIT1` record; the `R` line is the exact expected root.
+See [the contract](docs/NATIVE_BATCHES_20261129.md). The XAX pin is unchanged.
+
 2026-11-15: the default server is now gen4, built with the newer XAX pin in
 [native/xax-dependency.json](native/xax-dependency.json). It also builds and edits libxposed module APKs and
 reports the `android-libxposed` target; see [the contract](docs/NATIVE_ANDROID_LIBXPOSED_20261115.md).
@@ -75,7 +79,7 @@ reproducible application building from a trusted seed, not a Windows compiler fi
 ```
 
 Compiler-backed tools need host-controlled `XAX_MCP_COMPILER`, `XAX_MCP_STORE` and a private, pre-created
-`XAX_MCP_WORK`. Construction uses typed `XAXEDIT1` hexadecimal records through the same native compiler;
+`XAX_MCP_WORK`. Construction uses hexadecimal `XAXEDIT1` records or native xaxc batches through the same native compiler;
 `XAX_MCP_CONSTRUCT` and a JSON decoder are unnecessary. Execution additionally requires `--allow-execute`
 and `xax-mcp-sandbox.exe` beside the server. [Complete launch and rebuild commands](docs/INSTALL_WINDOWS.md).
 

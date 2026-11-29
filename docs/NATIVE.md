@@ -1,7 +1,8 @@
 # Native XAX server 0.10.0
 
-Current server source is gen4: gen3 with the [configured-path guard](NATIVE_HOST_PATH_GUARD.md) plus the
-[android-libxposed capability transaction](NATIVE_ANDROID_LIBXPOSED_20261115.md), built with the XAX pin in
+Current server source is gen5: gen3 with the [configured-path guard](NATIVE_HOST_PATH_GUARD.md), the
+[android-libxposed capability transaction](NATIVE_ANDROID_LIBXPOSED_20261115.md) (gen4) and the
+[native batch transaction](NATIVE_BATCHES_20261129.md) (gen5), built with the XAX pin in
 [xax-dependency.json](../native/xax-dependency.json).
 The gen2 stdin/argv increment remains the historical base of that exact-root chain.
 
@@ -20,7 +21,7 @@ Authoritative canonical sources:
 
 | Program | Source | Root |
 |---|---|---|
-| Server | `native/xax-mcp-native-gen4.xax` | `954324897d4b7306f943a6e6647080d6a918c5cc36fc013cc3171324e0fdd234` |
+| Server | `native/xax-mcp-native-gen5.xax` | `ed2890ff4029987a10b5fbe66cd5842b7133acc5002a96b4ec89333630798715` |
 | Launcher | `native/xax-mcp-sandbox-gen1.xax` | `d378055b3c4c490c667db8d7f61b2d871f4bb3b8701ae54e5dc5308037904dff` |
 
 Older stores and construction JSON are historical references. Executable changes
@@ -45,7 +46,7 @@ requests. A compiler own-source fixed point is not claimed.
 ```text
 xaxc verify  store.xax diagnostic
 xaxc inspect store.xax inspection
-xaxc edit    store.xax XAXEDIT1-record candidate.xax
+xaxc edit    store.xax XAXEDIT1-record-or-batch candidate.xax
 xaxc resolve request.xax snapshot.xax
 xaxc build   snapshot.xax artifact.exe provenance
 ```

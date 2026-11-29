@@ -1,0 +1,49 @@
+{
+  "schema": "xax-mcp-evidence-v1",
+  "date": "2026-11-29",
+  "claim": "Gen5 xax_transaction and xax_construct accept a native xaxc batch as well as an XAXEDIT1 record, keep the exact expected root, and fail closed on stale, malformed and non-record input",
+  "label": "EXECUTED",
+  "host": "Windows 11 Pro x86-64",
+  "compiler": {
+    "path": "compiler/bootstrap/windows/xaxc-windows-x86_64.exe at XAX acd4046 (native/xax-dependency.json)",
+    "sha256": "b9a1ba463001559caa26efc68a275cf8694be7cecb419a29dd361b40735225eb"
+  },
+  "source": {
+    "base": {"path": "native/xax-mcp-native-gen4.xax", "root": "954324897d4b7306f943a6e6647080d6a918c5cc36fc013cc3171324e0fdd234"},
+    "transactions": "native/transactions/20261129-native-batches/manifest.json",
+    "final": {"path": "native/xax-mcp-native-gen5.xax", "sha256": "eb648651c356422a71ac17831b3bae54defcff7c92dd200028b9215b1f85cf8c", "root": "ed2890ff4029987a10b5fbe66cd5842b7133acc5002a96b4ec89333630798715"},
+    "native_edit_and_verify": "both records: xaxc edit exit 0, xaxc verify exit 0"
+  },
+  "build": {
+    "steps": "xaxc resolve gen5 -> snapshot; xaxc build snapshot -> exe + prov; done twice with identical bytes",
+    "native/xax-mcp-native-snapshot.xax": "322ed4edc7e1de162eb54a9439b094b24de201e801c71e0c8548f7215b5e1614",
+    "native/xax-mcp-native.exe": "523d667c2e4c847a5ddd9334ff9033b8aa77b7d43908a4422efad312b5723619",
+    "native/xax-mcp-native.prov": "bf4d6d0da59e4af95b29512f9e12871bb2090678a0fb9f587ecf8b219be752c8",
+    "gen4_rebuild_check": "the same seed rebuilt the committed gen4 snapshot, exe and prov byte for byte before the change"
+  },
+  "cases": [
+    {"input": "tests/native-batch/seed-41.batch (R 572f683e...1587 / F0 / const N0 41) as hex through xax_transaction on native/xax-mcp-seed.xax",
+     "result": "ok, root 8c01664caa5254b17bc4dd1a407d70c922115f482729319791a8aa89c3531e97", "label": "EXECUTED"},
+    {"input": "the same batch through xax_construct", "result": "ok, same root", "label": "EXECUTED"},
+    {"input": "tests/native-batch/seed-41.edit, the XAXEDIT1 record from XAX compiler/integration/mcp/chain.py make_record (XAX a092e81), through xax_transaction",
+     "result": "ok, same root", "label": "EXECUTED"},
+    {"input": "published current.xax after the batch, after construct and after the XAXEDIT1 record",
+     "result": "byte-identical, SHA-256 474b1f9b342abf7996a4eb12c464de500b3d7e78eedefedd369a2709b229dc59, equal to tests/native-batch/seed-41.xax", "label": "EXECUTED"},
+    {"input": "xax_execute after the batch (--allow-execute, committed sandbox)", "result": "ok, exit_code 41, empty stdout and stderr", "label": "EXECUTED"},
+    {"input": "tests/native-batch/stale.batch (root ...0001) through xax_transaction and xax_construct", "result": "transaction_rejected; current.xax unchanged", "label": "EXECUTED"},
+    {"input": "an all-zero R root", "result": "transaction_rejected; current.xax unchanged", "label": "EXECUTED"},
+    {"input": "tests/native-batch/malformed.batch (const N0 forty-one) through xax_transaction and xax_construct", "result": "transaction_rejected; current.xax unchanged", "label": "EXECUTED"},
+    {"input": "tests/native-batch/not-a-record.txt (XAXEDIT2 + 40 bytes), a padded F0 selector and R<tab><root>", "result": "invalid_request, 'the record is neither an XAXEDIT1 record nor a native batch (R <root>)'; current.xax unchanged", "label": "EXECUTED"},
+    {"input": "a 2-byte selector F0", "result": "invalid_request, 'record requires an exact expected root' (length check); current.xax unchanged", "label": "EXECUTED"}
+  ],
+  "suites": [
+    {"what": "XAX MrxSiN/XAX#270 compiler/integration/mcp/tests (a092e81) with XAX_MCP_NATIVE_EXE = gen5, the pinned seed and XAX_NATIVE_SRC", "passed": 43, "skipped": 2, "label": "EXECUTED"},
+    {"what": "CI windows-native steps run locally under Windows PowerShell 5.1: replay and twice rebuild, libxposed, native batches", "result": "passed", "label": "EXECUTED"},
+    {"what": "read-only STDIO golden responses", "result": "gen5 output byte-identical to tests/protocol/readonly.responses.ndjson and to gen4", "label": "EXECUTED"},
+    {"what": "CI session/confinement and timeout steps (need PowerShell 7)", "label": "NOT RUN", "reason": "no pwsh 7 on the recording host; hosted CI runs them"}
+  ],
+  "not_claimed": [
+    "tools/list and xax_capabilities descriptions naming batches",
+    "release readiness"
+  ]
+}

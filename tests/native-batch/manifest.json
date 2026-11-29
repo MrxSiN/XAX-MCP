@@ -1,0 +1,14 @@
+{
+  "schema": "xax-mcp-native-batch-fixtures-v1",
+  "recorded": "2026-11-29",
+  "dependency": "native/xax-dependency.json",
+  "authoring": "The batches are hand-written xaxc batch text (XAX docs/09_AI_PROTOCOL.md section 16). seed-41.edit is the XAXEDIT1 record that XAX's compiler/integration/mcp/chain.py make_record makes for native/xax-mcp-seed.xax and value 41 (authored outside this repository at XAX a092e81). seed-41.xax is native edit of the seed with that record. The session sends the batches as hex.",
+  "seed": {"path": "native/xax-mcp-seed.xax", "bytes": 1852, "sha256": "25db5e19257e81e99a79e1b0311b65c8f534507ced0607ad4c5e2f0a81821532", "root": "572f683e22d94efe404b5b73f59b85edfd3e6ccbd2614342fdf58fe66cb61587"},
+  "batch": {"path": "tests/native-batch/seed-41.batch", "bytes": 82, "sha256": "9800c434eaf09501f32ce04f517f7544b31a0ba30e12df951552c205cbec91a1"},
+  "record": {"path": "tests/native-batch/seed-41.edit", "bytes": 78, "sha256": "8b85fd37634ac0ef44a0c92fe4cab54c17cc7104101619b772ddf30002a2f9c6"},
+  "edited": {"path": "tests/native-batch/seed-41.xax", "bytes": 1995, "sha256": "474b1f9b342abf7996a4eb12c464de500b3d7e78eedefedd369a2709b229dc59", "root": "8c01664caa5254b17bc4dd1a407d70c922115f482729319791a8aa89c3531e97"},
+  "stale": {"path": "tests/native-batch/stale.batch", "bytes": 82, "sha256": "18c398f064911c199029aa21bcaffbbdafa966b8ad982ac28d7d43d365b7b1ef"},
+  "malformed": {"path": "tests/native-batch/malformed.batch", "bytes": 89, "sha256": "050146818c460b5839ddd16d1708b898d9bf16df6894082c027bc6ed16c20698"},
+  "not_a_record": {"path": "tests/native-batch/not-a-record.txt", "bytes": 48, "sha256": "60cac5536de922c44c8d4bcceed6eca458790e4c4655ec5a6daf7c4816d639fc"},
+  "session": {"path": "tests/native-batch/session.requests.ndjson", "bytes": 1343, "sha256": "8a434f100308438431c1f2352b61ae82de39f87552013ea00dc24c35a9812b06"}
+}

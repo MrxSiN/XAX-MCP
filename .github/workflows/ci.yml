@@ -63,7 +63,7 @@ jobs:
            }
            if((Get-FileHash "build/replay/$kind.current.xax").Hash-ne(Get-FileHash $chain.final).Hash){throw "Increment replay differs: $kind"}
           }
-          Native @('resolve','native/xax-mcp-native-gen4.xax','build/rebuild/server-snapshot.xax')
+          Native @('resolve','native/xax-mcp-native-gen5.xax','build/rebuild/server-snapshot.xax')
           if((Get-FileHash build/rebuild/server-snapshot.xax).Hash-ne(Get-FileHash native/xax-mcp-native-snapshot.xax).Hash){throw 'Resolved snapshot differs'}
           foreach($attempt in 1..2){
            Native @('build','build/rebuild/server-snapshot.xax',"build/rebuild/server-$attempt.exe","build/rebuild/server-$attempt.prov")
@@ -160,6 +160,73 @@ jobs:
           $libxposed = @($capabilities.structuredContent.targets | Where-Object { $_.target -eq 'android-libxposed' })
           if ($libxposed.Count -ne 1 -or $libxposed[0].execute -ne $false) { throw 'Capabilities do not report android-libxposed' }
           Write-Output 'android-libxposed: 4 records replayed; build, construct, rebuild, stale rejection and capabilities match'
+
+      # External orchestration only: native XAX does the work. Replays the gen4 -> gen5 batch records, then sends xaxc
+      # batches through the deployed server: the accepted batch must publish the same store as native edit of the XAXEDIT1
+      # record, and stale, malformed and non-record inputs must leave the work store unchanged.
+      - name: Accept native xaxc batches through the native server
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $repo = $PWD.Path
+          $compiler = (Resolve-Path $env:XAXC).Path
+          $dependency = Get-Content native/xax-dependency.json -Raw | ConvertFrom-Json
+          if ((Get-FileHash -LiteralPath $compiler).Hash.ToLowerInvariant() -ne $dependency.seed_sha256) { throw 'Wrong XAX seed' }
+          function Identity($Row) { if ((Get-FileHash -LiteralPath $Row.path).Hash.ToLowerInvariant() -ne $Row.sha256 -or (Get-Item -LiteralPath $Row.path).Length -ne $Row.bytes) { throw "Identity differs: $($Row.path)" } }
+          function Same($Actual, $Expected) { if ((Get-FileHash -LiteralPath $Actual).Hash -ne (Get-FileHash -LiteralPath $Expected).Hash) { throw "Bytes differ: $Actual vs $Expected" } }
+          function Native([string[]]$Arguments) { & $compiler @Arguments; if ($LASTEXITCODE -ne 0) { throw "Native compiler rejected/declined: $($Arguments[0]) ($LASTEXITCODE)" } }
+          $out = Join-Path $repo 'build/native-batch'
+          if (Test-Path $out) { Remove-Item -Recurse -Force $out }
+          New-Item -ItemType Directory -Force $out | Out-Null
+
+          $manifest = Get-Content native/transactions/20261129-native-batches/manifest.json -Raw | ConvertFrom-Json
+          Identity $manifest.base
+          $current = "$out/current.xax"; Copy-Item -LiteralPath $manifest.base.path -Destination $current
+          foreach ($record in $manifest.records) {
+            Identity $record
+            Native @('edit', $current, $record.path, "$out/next.xax")
+            Native @('verify', "$out/next.xax", "$out/verify.diag")
+            if ((Get-FileHash -LiteralPath "$out/next.xax").Hash.ToLowerInvariant() -ne $record.result.sha256) { throw "Replay differs after $($record.path)" }
+            Move-Item -LiteralPath "$out/next.xax" -Destination $current -Force
+          }
+          Identity $manifest.final; Same $current $manifest.final.path
+
+          $fixtures = Get-Content tests/native-batch/manifest.json -Raw | ConvertFrom-Json
+          foreach ($row in @($fixtures.seed, $fixtures.batch, $fixtures.record, $fixtures.edited, $fixtures.stale, $fixtures.malformed, $fixtures.not_a_record, $fixtures.session)) { Identity $row }
+          Native @('edit', $fixtures.seed.path, $fixtures.record.path, "$out/xaxedit1.xax")
+          Same "$out/xaxedit1.xax" $fixtures.edited.path
+          Native @('edit', $fixtures.seed.path, $fixtures.batch.path, "$out/batch.xax")
+          Same "$out/batch.xax" $fixtures.edited.path
+
+          $server = Join-Path $repo 'native/xax-mcp-native.exe'
+          function Session([string]$Name, [int]$Lines) {
+            $work = Join-Path $out $Name
+            New-Item -ItemType Directory -Force $work | Out-Null
+            $env:XAX_MCP_COMPILER = $compiler
+            $env:XAX_MCP_STORE = Join-Path $repo $fixtures.seed.path
+            $env:XAX_MCP_WORK = $work
+            $responses = @(Get-Content $fixtures.session.path -TotalCount $Lines | & $server --allow-execute)
+            if ($LASTEXITCODE -ne 0) { throw 'Native server failed' }
+            $byId = @{}
+            foreach ($line in $responses) { $response = $line | ConvertFrom-Json; $byId[[int]$response.id] = $response.result }
+            return @{ work = $work; results = $byId }
+          }
+          function Refused($Result, [string]$Code, [string]$What) { if (-not $Result.isError -or $Result.structuredContent.error.code -ne $Code) { throw "$What was not refused with ${Code}: $($Result.content[0].text)" } }
+          function Unchanged([string]$Work) { $published = Join-Path $Work 'current.xax'; if ((Test-Path -LiteralPath $published) -and (Get-FileHash -LiteralPath $published).Hash -ne (Get-FileHash -LiteralPath $fixtures.seed.path).Hash) { throw 'A refused input changed the work store' } }
+
+          $refused = Session 'refused' 5
+          Refused $refused.results[2] 'transaction_rejected' 'stale batch'
+          Refused $refused.results[3] 'transaction_rejected' 'malformed batch'
+          Refused $refused.results[4] 'invalid_request' 'non-record input'
+          Unchanged $refused.work
+
+          $applied = Session 'applied' 7
+          $result = $applied.results[5]
+          if ($result.isError -or -not $result.structuredContent.ok -or $result.structuredContent.root -ne $fixtures.edited.root) { throw "Batch transaction failed: $($result.content[0].text)" }
+          Same (Join-Path $applied.work 'current.xax') $fixtures.edited.path
+          $executed = $applied.results[6].structuredContent
+          if (-not $executed.ok -or $executed.exit_code -ne 41) { throw "Edited seed did not exit 41: $($applied.results[6].content[0].text)" }
+          Write-Output 'native batches: 2 records replayed; batch and XAXEDIT1 publish the same store, execute exits 41, refusals leave the store unchanged'
 
       - name: Replay read-only STDIO protocol golden responses
         shell: pwsh
