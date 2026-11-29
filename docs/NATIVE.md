@@ -82,6 +82,13 @@ General graph queries, paging and portable scoped result handles remain absent.
 
 ## Verification scope
 
+2026-11-29: `native/xax-mcp-seed.exe` stays uncommitted (it was removed in `569bd9b` as unused). XAX's
+`test_sandbox_runs_the_seed_artifact` skips without it, and committing it would make that test fail, not pass: the
+test calls the launcher the gen0 way, but the gen1 launcher needs `execute-stdin.bin` and `execute-argv.bin` in the
+work directory (otherwise it exits 7) and writes a 64-byte `sandbox-result.bin`, not 16 bytes
+([record](evidence/seed-exe-under-gen1-launcher-20261129.json)). Confined execution of the seed is covered through the
+server instead: `xax_execute` after the batch in `tests/native-batch/` exits 41.
+
 [release-status.json](../native/release-status.json) records source/compiler/artifact
 identities and separate verification states. Both programs have native deterministic
 rebuild and transaction-replay checks. Synthetic canonical probes independently
