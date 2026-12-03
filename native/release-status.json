@@ -1,7 +1,7 @@
 {
   "schema": "xax-mcp-release-status-v1",
   "server_version": "0.10.0+native",
-  "recorded": "2026-11-29",
+  "recorded": "2026-12-03",
   "release_ready": false,
   "full_mission_complete": false,
   "executor_input_argv_increment": {
@@ -26,7 +26,7 @@
     "clean_package_evidence": "docs/evidence/native-executor-clean-package-20261101.json"
   },
   "supported_path": "EXECUTED: native Windows exact-root construction, verified publication, pinned build, confined current-artifact execution with binary stdin, explicit argv, separate exact streams and actual resource observations",
-  "embedded_xax_pin": "acd4046ecddd6d113f86fb23ff1558ae1355b4d6",
+  "embedded_xax_pin": "f09abd4dd9b808420612f6bacb8ca18420f31d91",
   "native_contract": "xax-native-file-v1",
   "platform": "windows-x86_64 (host); targets windows-x86_64 and android-libxposed",
   "resolved_findings": [
@@ -64,18 +64,18 @@
     },
     {
       "path": "native/xax-mcp-native-snapshot.xax",
-      "bytes": 1295054,
-      "sha256": "322ed4edc7e1de162eb54a9439b094b24de201e801c71e0c8548f7215b5e1614"
+      "bytes": 1295053,
+      "sha256": "639143b3a12aa606f52df0a1e96eb2a802548ac830751e81ed1f2f5e9f26faeb"
     },
     {
       "path": "native/xax-mcp-native.exe",
-      "bytes": 406016,
-      "sha256": "523d667c2e4c847a5ddd9334ff9033b8aa77b7d43908a4422efad312b5723619"
+      "bytes": 411648,
+      "sha256": "1c4d186a0431c60921113995992d9b74400b601c0ff79e500549612a81f84bad"
     },
     {
       "path": "native/xax-mcp-native.prov",
       "bytes": 268,
-      "sha256": "bf4d6d0da59e4af95b29512f9e12871bb2090678a0fb9f587ecf8b219be752c8"
+      "sha256": "14980fff9c440e9a2c0c0bf974f045bb577eacd04aaec48aa7afa21d380fc796"
     },
     {
       "path": "native/xax-mcp-sandbox-gen0.xax",
@@ -85,7 +85,7 @@
     {
       "path": "native/xax-mcp-sandbox.exe",
       "bytes": 150016,
-      "sha256": "e7fa76775dcbe9ad8070976900fef7d6de00aebe7314a388c81d44796b4b3a2b"
+      "sha256": "1c024064e3ac1f42662c329441c49051d86be764613ee7f416bb54511d9c6873"
     },
     {
       "path": "native/xax-mcp-seed.xax",
@@ -110,7 +110,7 @@
     {
       "path": "native/xax-mcp-sandbox.prov",
       "bytes": 268,
-      "sha256": "fcebaac3004fc0d8113fdb132180ec7fa63e6a8550684fa328bf438d349e1136"
+      "sha256": "e074e26a5b2035f8266ac559b0c33b320309c420facb7980f3f7d65c6f06272a"
     },
     {
       "path": "native/xax-mcp-native-gen3.xax",
@@ -121,13 +121,18 @@
       "path": "native/xax-mcp-native-gen4.xax",
       "bytes": 1293860,
       "sha256": "ab3cd35d18e019f178b8c5b008d26aaac999aa43246c38ba50c5d94a88d29058"
+    },
+    {
+      "path": "native/xax-mcp-native-gen5.xax",
+      "bytes": 1294775,
+      "sha256": "eb648651c356422a71ac17831b3bae54defcff7c92dd200028b9215b1f85cf8c"
     }
   ],
   "readiness": "docs/WINDOWS_READINESS.md",
   "authoritative_sources": {
     "server": {
-      "path": "native/xax-mcp-native-gen5.xax",
-      "root": "ed2890ff4029987a10b5fbe66cd5842b7133acc5002a96b4ec89333630798715"
+      "path": "native/xax-mcp-native-gen6.xax",
+      "root": "869a83d62fc748ab7dcb274ee5c693da44a6bd5d610391ad35072c124a138f1c"
     },
     "sandbox": {
       "path": "native/xax-mcp-sandbox-gen1.xax",
@@ -370,6 +375,36 @@
     "not_claimed": [
       "tools/list and capabilities descriptions naming batches (they still name XAXEDIT1 only)",
       "JSON xax-construct-v1",
+      "release readiness"
+    ]
+  },
+  "xax_pin_increment": {
+    "recorded": "2026-12-03",
+    "status": "EXECUTED locally; release acceptance false",
+    "source": "native/xax-mcp-native-gen6.xax (gen5 plus two verified const batches that set the pinned commit in xax_capabilities)",
+    "transactions": "native/transactions/20261203-xax-pin/manifest.json",
+    "dependency": "native/xax-dependency.json",
+    "previous_pin": "acd4046ecddd6d113f86fb23ff1558ae1355b4d6 (ledger 0031)",
+    "new_pin": "f09abd4dd9b808420612f6bacb8ca18420f31d91 (release 0049)",
+    "evidence": "docs/evidence/xax-pin-release-0049-20261203.json",
+    "re_recorded": [
+      "native/xax-mcp-native.exe",
+      "native/xax-mcp-native.prov",
+      "native/xax-mcp-native-snapshot.xax",
+      "native/xax-mcp-sandbox.exe",
+      "native/xax-mcp-sandbox.prov",
+      "tests/protocol/readonly.responses.ndjson (capabilities line: pinned_commit only)"
+    ],
+    "unchanged_under_new_seed": [
+      "all historical transaction replays",
+      "native/xax-mcp-sandbox-snapshot.xax",
+      "tests/security/executor-input probes",
+      "tests/security/timeout/timeout.exe",
+      "tests/android-libxposed APKs"
+    ],
+    "not_claimed": [
+      "hosted CI run",
+      "large libxposed module build through the server",
       "release readiness"
     ]
   }
