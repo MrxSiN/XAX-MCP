@@ -1,0 +1,44 @@
+{
+  "schema": "xax-mcp-native-replay-v1",
+  "recorded": "2026-12-03",
+  "state": "Default deployment source since 2026-12-03",
+  "purpose": "Report the new XAX pin (f09abd4, release 0049) in xax_capabilities. Each batch sets the constants that hold the 40-character commit in one capability literal function (F43 capabilities_structured_2 and F159 capabilities_text_2 in gen5); no other node or function changes",
+  "source_authority": "Native exact-root batches (const) applied by native edit with mandatory verify after each record",
+  "compiler": "native/xax-dependency.json",
+  "base": {
+    "path": "native/xax-mcp-native-gen5.xax",
+    "bytes": 1294775,
+    "sha256": "eb648651c356422a71ac17831b3bae54defcff7c92dd200028b9215b1f85cf8c",
+    "root": "ed2890ff4029987a10b5fbe66cd5842b7133acc5002a96b4ec89333630798715"
+  },
+  "records": [
+    {
+      "path": "native/transactions/20261203-xax-pin/01-capabilities_structured_2.batch",
+      "bytes": 257,
+      "sha256": "42782ac89449fdd2244a9d55f3d79b40ec98b6deac5a1d45565572850770dc0a",
+      "base_root": "ed2890ff4029987a10b5fbe66cd5842b7133acc5002a96b4ec89333630798715",
+      "result_root": "04aa3dd54253b091a3938b4f39665af828277b946f027822413941dfa5b7170b",
+      "result": {
+        "bytes": 1294776,
+        "sha256": "c161d5afe5a18d5d7dad7b4b4090efd8efb6efe840ad7a92bb806d479b4a48d3"
+      }
+    },
+    {
+      "path": "native/transactions/20261203-xax-pin/02-capabilities_text_2.batch",
+      "bytes": 258,
+      "sha256": "fb0dc63f2f67f5d1d60aca5473360fc2dd87fb81ff1e8a449d7121ff41e83a78",
+      "base_root": "04aa3dd54253b091a3938b4f39665af828277b946f027822413941dfa5b7170b",
+      "result_root": "869a83d62fc748ab7dcb274ee5c693da44a6bd5d610391ad35072c124a138f1c",
+      "result": {
+        "bytes": 1294774,
+        "sha256": "21a0de828481b709fcbd3195a16a4899291cfc74cf8bc3e5b4771fb67629d0b3"
+      }
+    }
+  ],
+  "final": {
+    "path": "native/xax-mcp-native-gen6.xax",
+    "bytes": 1294774,
+    "sha256": "21a0de828481b709fcbd3195a16a4899291cfc74cf8bc3e5b4771fb67629d0b3",
+    "root": "869a83d62fc748ab7dcb274ee5c693da44a6bd5d610391ad35072c124a138f1c"
+  }
+}

@@ -1,5 +1,13 @@
 # Evidence and claim labels
 
+## 2026-12-03 — gen6: XAX pin moved to release 0049
+
+[Record](evidence/xax-pin-release-0049-20261203.json): with the release 0049 Windows seed (`d3f14cb3…`), all eight
+`windows-native` CI steps passed locally: EXECUTED. Every historical transaction chain replays to the same stores;
+the sandbox, executor probes, timeout fixture and libxposed APKs rebuild byte for byte; the server and sandbox
+binaries are new and rebuild identically twice. Hosted CI: NOT RUN at the time of recording. A large libxposed
+module build through the server: NOT RUN (no fixture). See [the record](XAX_PIN_RELEASE_0049_20261203.md).
+
 ## 2026-11-29 — gen5: native xaxc batches in transactions
 
 [Acceptance](evidence/native-batches-20261129.json): with the pinned Windows seed, the batch

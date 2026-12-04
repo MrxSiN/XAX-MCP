@@ -20,7 +20,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: MrxSiN/XAX
-          ref: acd4046ecddd6d113f86fb23ff1558ae1355b4d6
+          ref: f09abd4dd9b808420612f6bacb8ca18420f31d91
           path: .xax-upstream
       - name: Check out the historical compiler of the 20261112 previews
         uses: actions/checkout@v4
@@ -63,7 +63,7 @@ jobs:
            }
            if((Get-FileHash "build/replay/$kind.current.xax").Hash-ne(Get-FileHash $chain.final).Hash){throw "Increment replay differs: $kind"}
           }
-          Native @('resolve','native/xax-mcp-native-gen5.xax','build/rebuild/server-snapshot.xax')
+          Native @('resolve','native/xax-mcp-native-gen6.xax','build/rebuild/server-snapshot.xax')
           if((Get-FileHash build/rebuild/server-snapshot.xax).Hash-ne(Get-FileHash native/xax-mcp-native-snapshot.xax).Hash){throw 'Resolved snapshot differs'}
           foreach($attempt in 1..2){
            Native @('build','build/rebuild/server-snapshot.xax',"build/rebuild/server-$attempt.exe","build/rebuild/server-$attempt.prov")
@@ -161,7 +161,7 @@ jobs:
           if ($libxposed.Count -ne 1 -or $libxposed[0].execute -ne $false) { throw 'Capabilities do not report android-libxposed' }
           Write-Output 'android-libxposed: 4 records replayed; build, construct, rebuild, stale rejection and capabilities match'
 
-      # External orchestration only: native XAX does the work. Replays the gen4 -> gen5 batch records, then sends xaxc
+      # External orchestration only: native XAX does the work. Replays the gen4 -> gen5 -> gen6 records, then sends xaxc
       # batches through the deployed server: the accepted batch must publish the same store as native edit of the XAXEDIT1
       # record, and stale, malformed and non-record inputs must leave the work store unchanged.
       - name: Accept native xaxc batches through the native server
@@ -179,17 +179,20 @@ jobs:
           if (Test-Path $out) { Remove-Item -Recurse -Force $out }
           New-Item -ItemType Directory -Force $out | Out-Null
 
-          $manifest = Get-Content native/transactions/20261129-native-batches/manifest.json -Raw | ConvertFrom-Json
-          Identity $manifest.base
-          $current = "$out/current.xax"; Copy-Item -LiteralPath $manifest.base.path -Destination $current
-          foreach ($record in $manifest.records) {
-            Identity $record
-            Native @('edit', $current, $record.path, "$out/next.xax")
-            Native @('verify', "$out/next.xax", "$out/verify.diag")
-            if ((Get-FileHash -LiteralPath "$out/next.xax").Hash.ToLowerInvariant() -ne $record.result.sha256) { throw "Replay differs after $($record.path)" }
-            Move-Item -LiteralPath "$out/next.xax" -Destination $current -Force
+          # gen4 -> gen5 (native batches), then gen5 -> gen6 (the XAX pin in xax_capabilities).
+          foreach ($increment in @('20261129-native-batches', '20261203-xax-pin')) {
+            $manifest = Get-Content "native/transactions/$increment/manifest.json" -Raw | ConvertFrom-Json
+            Identity $manifest.base
+            $current = "$out/current.xax"; Copy-Item -LiteralPath $manifest.base.path -Destination $current -Force
+            foreach ($record in $manifest.records) {
+              Identity $record
+              Native @('edit', $current, $record.path, "$out/next.xax")
+              Native @('verify', "$out/next.xax", "$out/verify.diag")
+              if ((Get-FileHash -LiteralPath "$out/next.xax").Hash.ToLowerInvariant() -ne $record.result.sha256) { throw "Replay differs after $($record.path)" }
+              Move-Item -LiteralPath "$out/next.xax" -Destination $current -Force
+            }
+            Identity $manifest.final; Same $current $manifest.final.path
           }
-          Identity $manifest.final; Same $current $manifest.final.path
 
           $fixtures = Get-Content tests/native-batch/manifest.json -Raw | ConvertFrom-Json
           foreach ($row in @($fixtures.seed, $fixtures.batch, $fixtures.record, $fixtures.edited, $fixtures.stale, $fixtures.malformed, $fixtures.not_a_record, $fixtures.session)) { Identity $row }
@@ -226,7 +229,7 @@ jobs:
           Same (Join-Path $applied.work 'current.xax') $fixtures.edited.path
           $executed = $applied.results[6].structuredContent
           if (-not $executed.ok -or $executed.exit_code -ne 41) { throw "Edited seed did not exit 41: $($applied.results[6].content[0].text)" }
-          Write-Output 'native batches: 2 records replayed; batch and XAXEDIT1 publish the same store, execute exits 41, refusals leave the store unchanged'
+          Write-Output 'native batches: 4 records replayed; batch and XAXEDIT1 publish the same store, execute exits 41, refusals leave the store unchanged'
 
       - name: Replay read-only STDIO protocol golden responses
         shell: pwsh
@@ -470,7 +473,7 @@ jobs:
           $ErrorActionPreference = 'Stop'
           New-Item -ItemType Directory build/package,build/package/native,build/package/xax,build/package/docs,build/package/schemas | Out-Null
           Copy-Item native/* build/package/native/ -Recurse -Force
-          Copy-Item .xax-upstream/compiler/bootstrap/windows/xaxc-windows-x86_64.exe,.xax-upstream/compiler/bootstrap/windows/seed.json build/package/xax/
+          Copy-Item .xax-upstream/compiler/bootstrap/windows/xaxc-windows-x86_64.exe,.xax-upstream/compiler/bootstrap/RELEASES build/package/xax/
           Copy-Item README.md build/package/
           Copy-Item docs/* build/package/docs/ -Recurse -Force
           Copy-Item schemas/* build/package/schemas/

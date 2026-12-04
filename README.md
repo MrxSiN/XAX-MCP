@@ -1,5 +1,9 @@
 # XAX-MCP
 
+2026-12-03: the default server is now gen6, built with XAX release 0049 (`f09abd4`, pin in
+[native/xax-dependency.json](native/xax-dependency.json)) instead of `acd4046` (ledger 0031). Gen6 is gen5 with
+only the reported pin changed. See [the record](docs/XAX_PIN_RELEASE_0049_20261203.md).
+
 2026-11-29: the default server is now gen5. `xax_transaction` and `xax_construct` also accept a native xaxc
 batch (`R <root CID>`, `F<n>`, edits) as well as an `XAXEDIT1` record; the `R` line is the exact expected root.
 See [the contract](docs/NATIVE_BATCHES_20261129.md). The XAX pin is unchanged.

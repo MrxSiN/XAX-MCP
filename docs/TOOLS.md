@@ -1,5 +1,8 @@
 # Current tool surface — 0.10.0
 
+Since 2026-12-03 the default server is gen6: gen5's tools, built with XAX release 0049. Only
+`xax_capabilities`' `xax.pinned_commit` changed ([record](XAX_PIN_RELEASE_0049_20261203.md)).
+
 Since 2026-11-29 the default server is gen5: gen4's tools, with `xax_construct` and `xax_transaction` also accepting a
 native xaxc batch ([contract](NATIVE_BATCHES_20261129.md)). The tool schemas are unchanged, so their descriptions
 still name only `XAXEDIT1`.

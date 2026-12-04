@@ -90,9 +90,9 @@ compiler exit. In particular status 2 is a decline, never success.
 $xaxCompiler = 'D:/Tools/XAX/compiler/bootstrap/windows/xaxc-windows-x86_64.exe'
 Set-Location D:/Tools/XAX-MCP
 New-Item -ItemType Directory -Force build/rebuild | Out-Null
-& $xaxCompiler verify native/xax-mcp-native-gen5.xax build/rebuild/server.diag
+& $xaxCompiler verify native/xax-mcp-native-gen6.xax build/rebuild/server.diag
 if ($LASTEXITCODE -ne 0) { throw 'Server verification rejected/declined' }
-& $xaxCompiler resolve native/xax-mcp-native-gen5.xax build/rebuild/server-snapshot.xax
+& $xaxCompiler resolve native/xax-mcp-native-gen6.xax build/rebuild/server-snapshot.xax
 if ($LASTEXITCODE -ne 0) { throw 'Server resolve rejected/declined' }
 & $xaxCompiler build build/rebuild/server-snapshot.xax build/rebuild/server.exe build/rebuild/server.prov
 if ($LASTEXITCODE -ne 0) { throw 'Server build rejected/declined' }
