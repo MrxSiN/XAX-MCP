@@ -1,12 +1,12 @@
 {
   "schema": "xax-mcp-native-dependency-v1",
   "repository": "https://github.com/MrxSiN/XAX",
-  "commit": "f09abd4dd9b808420612f6bacb8ca18420f31d91",
+  "commit": "b9108b768c86eeb1c266f1fbc3ed818e183e3a23",
   "contract": "xax-native-file-v1",
   "host_contract": "xax-host-contract-v1 minor 11",
   "seed_path": "compiler/bootstrap/windows/xaxc-windows-x86_64.exe",
-  "seed_sha256": "d3f14cb3b0b628de56e581213d3b8ec91d2ca14b7ce77135fe6fdabcff8cd9d6",
-  "seed_bytes": 34496000,
+  "seed_sha256": "bc5c35ea67a45758d7a7d019a85a50f98b01752cfb840930bcd4087488308e28",
+  "seed_bytes": 34514432,
   "targets": [
     "windows-x86_64 (PE32+ executables, built and executed)",
     "android-libxposed (unsigned module APKs, built and edited; not executed)"
@@ -17,7 +17,7 @@
     "A declining native build writes no diagnostic, so the server reports only compiler_rejected (recorded at acd4046; not re-checked at this pin)"
   ],
   "bootstrap": "Historical Python SDK; no bootstrap interpreter invoked for current application build/runtime",
-  "self_host": "Upstream release 0049 confirms the Windows seed rebuilt itself (RELEASES confirmed line); not re-run here",
-  "release": "0049 (compiler/bootstrap/RELEASES: candidate, confirmed x86_64-windows-pe-v1, validated)",
-  "previous_pin": "acd4046ecddd6d113f86fb23ff1558ae1355b4d6 (ledger 0031), the default from 2026-11-15 to 2026-12-03"
+  "self_host": "Upstream release 0052 confirms the Windows seed rebuilt itself (RELEASES confirmed line); not re-run here",
+  "release": "0052 (compiler/bootstrap/RELEASES: candidate, confirmed x86_64-windows-pe-v1, validated)",
+  "previous_pin": "f09abd4dd9b808420612f6bacb8ca18420f31d91 (release 0049), the default from 2026-12-03 to 2026-12-06"
 }

@@ -59,7 +59,7 @@ Final-source acceptance completed on 2026-11-12; see
 installed backend and active desktop read-only evidence. The prior paused handoff
 is superseded by `REMAINING_MCP_TASKS.md`; default Gen3 and release flags stay unchanged.
 
-Current native pin: see `native/xax-dependency.json` (`xax-native-file-v1`); sources are `native/xax-mcp-native-gen6.xax` and `native/xax-mcp-sandbox-gen1.xax`. The 20261110-host-paths manifest extends native replay through the configured-path guard. Binary stdin/argv are implemented within host bounds; JSON xax-construct-v1 and full CUM prepare remain unsupported. Full mission readiness is false.
+Current native pin: see `native/xax-dependency.json` (`xax-native-file-v1`); sources are `native/xax-mcp-native-gen7.xax` and `native/xax-mcp-sandbox-gen1.xax`. The 20261110-host-paths manifest extends native replay through the configured-path guard. Binary stdin/argv are implemented within host bounds; JSON xax-construct-v1 and full CUM prepare remain unsupported. Full mission readiness is false.
 
 The 20261112 JVM preview is separate: read `docs/NATIVE_JVM_20261112.md`,
 `native/jvm-dependency.json` and `native/candidates/20261112-jvm/checkpoints.json`.
@@ -102,6 +102,9 @@ also accept a native xaxc batch (`R <root CID>` first). Same XAX pin. Read `docs
 
 Since 2026-12-03 the default server is gen6: gen5 built with XAX release 0049 (`native/xax-dependency.json`); two
 const batches change only the pin `xax_capabilities` reports. Read `docs/XAX_PIN_RELEASE_0049_20261203.md`.
+
+Since 2026-12-06 the default server is gen7: gen6 built with XAX release 0052, the same two constants set to the new
+pin. Read `docs/XAX_PIN_RELEASE_0052_20261206.md`.
 
 ## Ecosystem rules (v1)
 
