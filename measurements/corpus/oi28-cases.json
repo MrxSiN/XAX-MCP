@@ -1,0 +1,254 @@
+{
+  "schema": "xax-mcp-oi28-cases-v1",
+  "source": "measurements/corpus/tasks.json (a native workspace rejection derived from each task solution)",
+  "cases": [
+    {
+      "id": "lit-1/0",
+      "task": "lit-1",
+      "family": "literal-op",
+      "batch": "R fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2\nF1\nconst N1 12",
+      "stage": "edit",
+      "diagnostic": "code XAX.WORKSPACE.BATCH\nentity batch\nrule WORKSPACE-BATCH-NODE\nexpected a constant node\nactual 76"
+    },
+    {
+      "id": "lit-2/0",
+      "task": "lit-2",
+      "family": "literal-op",
+      "batch": "R fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2\nF2\nconst N1 2",
+      "stage": "edit",
+      "diagnostic": "code XAX.WORKSPACE.BATCH\nentity batch\nrule WORKSPACE-BATCH-NODE\nexpected a constant node\nactual 76"
+    },
+    {
+      "id": "lit-3/0",
+      "task": "lit-3",
+      "family": "literal-op",
+      "batch": "R fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2\nF2\nconst N3 9",
+      "stage": "edit",
+      "diagnostic": "code XAX.WORKSPACE.BATCH\nentity batch\nrule WORKSPACE-BATCH-NODE\nexpected a constant node\nactual 76"
+    },
+    {
+      "id": "lit-4/0",
+      "task": "lit-4",
+      "family": "literal-op",
+      "batch": "R fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2\nF2\nop N0 add.wrap",
+      "stage": "edit",
+      "diagnostic": "code XAX.WORKSPACE.UNSUPPORTED_MUTATION\nentity e4e5cb2ee609e030a29b2e5be283e808a2bad9b42fe6ff06077f4f417917c65f\nrule WORKSPACE-OP-CONTRACT-PRESERVED\nexpected wrapping arithmetic replacement\nactual 1"
+    },
+    {
+      "id": "lit-5/0",
+      "task": "lit-5",
+      "family": "literal-op",
+      "batch": "R fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2\nF0\nconst N1 100",
+      "stage": "edit",
+      "diagnostic": "code XAX.WORKSPACE.BATCH\nentity batch\nrule WORKSPACE-BATCH-NODE\nexpected a constant node\nactual 76"
+    },
+    {
+      "id": "ctl-1/0",
+      "task": "ctl-1",
+      "family": "control",
+      "batch": "R fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2\nF1\noperand N3 1 N1",
+      "stage": "edit",
+      "diagnostic": "code XAX.WORKSPACE.BATCH\nentity batch\nrule WORKSPACE-BATCH-OPERAND\nexpected an operand of the node\nactual 81"
+    },
+    {
+      "id": "ctl-2/0",
+      "task": "ctl-2",
+      "family": "control",
+      "batch": "R fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2\nF1\noperand N2 1 N0",
+      "stage": "edit",
+      "diagnostic": "code XAX.WORKSPACE.BATCH\nentity batch\nrule WORKSPACE-BATCH-OPERAND\nexpected an operand of the node\nactual 81"
+    },
+    {
+      "id": "ctl-3/0",
+      "task": "ctl-3",
+      "family": "control",
+      "batch": "R fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2\nF0\nedge N1 0 5 N0",
+      "stage": "edit",
+      "diagnostic": "code XAX.WORKSPACE.BATCH\nentity batch\nrule WORKSPACE-BATCH-EDGE\nexpected an edge argument of the anchor's block\nactual 80"
+    },
+    {
+      "id": "ctl-4/0",
+      "task": "ctl-4",
+      "family": "control",
+      "batch": "R fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2\nF1\noperand N4 1 N1",
+      "stage": "verify",
+      "diagnostic": "code XAX.FOREIGN.CALL\nentity ff33b7668be8b85f56ce80756cf099218e3235060d2b54f6cb5a58310964d78b\nrule FOREIGN-CALL-CONTRACT\nexpected [[70bc721413a0e348b918104f74735b38a2f0fa24d6faaf4597eff803ef931a6c, ea03b918f20d0a81a33884ee817f029b0acdbece68ae2d7bd3eeb935ccf3485b], [ea03b918f20d0a81a33884ee817f029b0acdbece68ae2d7bd3eeb935ccf3485b]]\nactual [[70bc721413a0e348b918104f74735b38a2f0fa24d6faaf4597eff803ef931a6c, 70bc721413a0e348b918104f74735b38a2f0fa24d6faaf4597eff803ef931a6c], [ea03b918f20d0a81a33884ee817f029b0acdbece68ae2d7bd3eeb935ccf3485b]]"
+    },
+    {
+      "id": "ctl-5/0",
+      "task": "ctl-5",
+      "family": "control",
+      "batch": "R fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2\nF3\nedge N4 0 7 P6",
+      "stage": "edit",
+      "diagnostic": "code XAX.WORKSPACE.BATCH\nentity batch\nrule WORKSPACE-BATCH-EDGE\nexpected an edge argument of the anchor's block\nactual 80"
+    },
+    {
+      "id": "new-1/0",
+      "task": "new-1",
+      "family": "creation",
+      "batch": "R fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2\nF1\ndefine @cube\n(T0)->(T0)\nB0(P0:T0)\nN0 mul.wrap P0 P0 -> T0\nN1 mul.wrap N0 P0 -> T0\nret N1\nT0 bits32\nend\ndefine @main\n(T0,T1)->(T2,T0,T1)\nB0(P0:T0,P1:T1)\nN0 constant 5 -> T2\nN1 call.direct entity=@cube N0 -> T2\nN2 call.foreign entity=8718568ef087172920355a78db42489d2d7c3391463aebb73164f523cb03e5e4 N1 P0 -> T0\nN3 constant 0 -> T2\nret N3 N2 P1\nT0 form3 ea03b918f20d0a81a33884ee817f029b0acdbece68ae2d7bd3eeb935ccf3485b\nT1 form3 c0bccc4581f6497319c020d4f090f292851eaca295e91a3814668574aa3ec567\nT2 bits64\nend\nreplace F1 @main",
+      "stage": "verify",
+      "diagnostic": "code XAX.STRUCT.CALL_CONTRACT\nentity 923eae9d2c11f8afbf90c53b99be6f36bc19a8e8c17ea4d50b8d073252d635c0\nrule GRAPH-CALL-CONTRACT\nexpected [[70bc721413a0e348b918104f74735b38a2f0fa24d6faaf4597eff803ef931a6c], [70bc721413a0e348b918104f74735b38a2f0fa24d6faaf4597eff803ef931a6c]]\nactual [[8c19ff215f417b48484c90f25f7bbb2482d1efe6743c38f9f5fefe7b48684b52], [8c19ff215f417b48484c90f25f7bbb2482d1efe6743c38f9f5fefe7b48684b52]]"
+    },
+    {
+      "id": "new-2/0",
+      "task": "new-2",
+      "family": "creation",
+      "batch": "R fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2\nF1\ndefine @double\n(T0)->(T0)\nB0(P0:T0)\nN0 add.wrap P0 P0 -> T0\nret N0\nT0 bits32\nend\ndefine @main\n(T0,T1)->(T2,T0,T1)\nB0(P0:T0,P1:T1)\nN0 constant 10 -> T2\nN1 call.direct entity=F3 N0 -> T2\nN2 call.direct entity=F2 N1 -> T2\nN3 call.direct entity=@double N2 -> T2\nN4 call.foreign entity=8718568ef087172920355a78db42489d2d7c3391463aebb73164f523cb03e5e4 N3 P0 -> T0\nN5 constant 0 -> T2\nret N5 N4 P1\nT0 form3 ea03b918f20d0a81a33884ee817f029b0acdbece68ae2d7bd3eeb935ccf3485b\nT1 form3 c0bccc4581f6497319c020d4f090f292851eaca295e91a3814668574aa3ec567\nT2 bits64\nend\nreplace F1 @main",
+      "stage": "verify",
+      "diagnostic": "code XAX.STRUCT.CALL_CONTRACT\nentity 0efd6073bc90ceb4e0bee49fae75d56ebeca455bb8dd828d63fe6d084c1a706e\nrule GRAPH-CALL-CONTRACT\nexpected [[70bc721413a0e348b918104f74735b38a2f0fa24d6faaf4597eff803ef931a6c], [70bc721413a0e348b918104f74735b38a2f0fa24d6faaf4597eff803ef931a6c]]\nactual [[8c19ff215f417b48484c90f25f7bbb2482d1efe6743c38f9f5fefe7b48684b52], [8c19ff215f417b48484c90f25f7bbb2482d1efe6743c38f9f5fefe7b48684b52]]"
+    },
+    {
+      "id": "new-3/0",
+      "task": "new-3",
+      "family": "creation",
+      "batch": "R fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2\nF1\ndefine @fact\n(T0)->(T0)\nB0(P0:T0)\nN0 constant 1 -> T0\nbr B1(P0,N0,N0)\nB1(P1:T0,P2:T0,P3:T0)\nN1 int.compare P1 P2 -> T1 [3]\ncbr N1 B3(P3) B2(P1,P2,P3)\nB2(P4:T0,P5:T0,P6:T0)\nN2 mul.wrap P6 P5 -> T0\nN3 constant 1 -> T0\nN4 add.wrap P5 N3 -> T0\nbr B1(P4,N4,N2)\nB3(P7:T0)\nret P7\nT0 bits32\nT1 bits1\nend\ndefine @main\n(T0,T1)->(T2,T0,T1)\nB0(P0:T0,P1:T1)\nN0 constant 5 -> T2\nN1 call.direct entity=@fact N0 -> T2\nN2 call.foreign entity=8718568ef087172920355a78db42489d2d7c3391463aebb73164f523cb03e5e4 N1 P0 -> T0\nN3 constant 0 -> T2\nret N3 N2 P1\nT0 form3 ea03b918f20d0a81a33884ee817f029b0acdbece68ae2d7bd3eeb935ccf3485b\nT1 form3 c0bccc4581f6497319c020d4f090f292851eaca295e91a3814668574aa3ec567\nT2 bits64\nend\nreplace F1 @main",
+      "stage": "verify",
+      "diagnostic": "code XAX.STRUCT.CALL_CONTRACT\nentity bb11d6126e85593a70b155b3265caf96e69cb8f6341c9d88f94b49c6b26b8580\nrule GRAPH-CALL-CONTRACT\nexpected [[70bc721413a0e348b918104f74735b38a2f0fa24d6faaf4597eff803ef931a6c], [70bc721413a0e348b918104f74735b38a2f0fa24d6faaf4597eff803ef931a6c]]\nactual [[8c19ff215f417b48484c90f25f7bbb2482d1efe6743c38f9f5fefe7b48684b52], [8c19ff215f417b48484c90f25f7bbb2482d1efe6743c38f9f5fefe7b48684b52]]"
+    },
+    {
+      "id": "new-4/0",
+      "task": "new-4",
+      "family": "creation",
+      "batch": "R fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2\nF1\ndefine @dec\n(T0)->(T0)\nB0(P0:T0)\nN0 constant 1 -> T0\nN1 sub.wrap P0 N0 -> T0\nret N1\nT0 bits32\nend\ndefine @main\n(T0,T1)->(T2,T0,T1)\nB0(P0:T0,P1:T1)\nN0 constant 10 -> T2\nN1 call.direct entity=F3 N0 -> T2\nN2 call.direct entity=F2 N1 -> T2\nN3 call.direct entity=@dec N2 -> T2\nN4 call.direct entity=F0 N3 -> T2\nN5 call.foreign entity=8718568ef087172920355a78db42489d2d7c3391463aebb73164f523cb03e5e4 N4 P0 -> T0\nN6 constant 0 -> T2\nret N6 N5 P1\nT0 form3 ea03b918f20d0a81a33884ee817f029b0acdbece68ae2d7bd3eeb935ccf3485b\nT1 form3 c0bccc4581f6497319c020d4f090f292851eaca295e91a3814668574aa3ec567\nT2 bits64\nend\nreplace F1 @main",
+      "stage": "verify",
+      "diagnostic": "code XAX.STRUCT.CALL_CONTRACT\nentity 6b85560ec58ff944b44f09c18b2c055885da7fd2022f202d05e00593dfee2df1\nrule GRAPH-CALL-CONTRACT\nexpected [[70bc721413a0e348b918104f74735b38a2f0fa24d6faaf4597eff803ef931a6c], [70bc721413a0e348b918104f74735b38a2f0fa24d6faaf4597eff803ef931a6c]]\nactual [[8c19ff215f417b48484c90f25f7bbb2482d1efe6743c38f9f5fefe7b48684b52], [8c19ff215f417b48484c90f25f7bbb2482d1efe6743c38f9f5fefe7b48684b52]]"
+    },
+    {
+      "id": "new-5/0",
+      "task": "new-5",
+      "family": "creation",
+      "batch": "R fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2\nF1\ndefine @fib\n(T0)->(T0)\nB0(P0:T0)\nN0 constant 0 -> T0\nN1 constant 1 -> T0\nbr B1(P0,N0,N0,N1)\nB1(P1:T0,P2:T0,P3:T0,P4:T0)\nN2 int.compare P2 P1 -> T1 [3]\ncbr N2 B2(P1,P2,P3,P4) B3(P3)\nB2(P5:T0,P6:T0,P7:T0,P8:T0)\nN3 add.wrap P7 P8 -> T0\nN4 constant 1 -> T0\nN5 add.wrap P6 N4 -> T0\nbr B1(P5,N5,P8,N3)\nB3(P9:T0)\nret P9\nT0 bits32\nT1 bits1\nend\ndefine @main\n(T0,T1)->(T2,T0,T1)\nB0(P0:T0,P1:T1)\nN0 constant 10 -> T2\nN1 call.direct entity=@fib N0 -> T2\nN2 call.foreign entity=8718568ef087172920355a78db42489d2d7c3391463aebb73164f523cb03e5e4 N1 P0 -> T0\nN3 constant 0 -> T2\nret N3 N2 P1\nT0 form3 ea03b918f20d0a81a33884ee817f029b0acdbece68ae2d7bd3eeb935ccf3485b\nT1 form3 c0bccc4581f6497319c020d4f090f292851eaca295e91a3814668574aa3ec567\nT2 bits64\nend\nreplace F1 @main",
+      "stage": "verify",
+      "diagnostic": "code XAX.STRUCT.CALL_CONTRACT\nentity 9734227f5368a36a479492c9699ddaf5e893d45c09ae41d2b9ba3b719e32a647\nrule GRAPH-CALL-CONTRACT\nexpected [[70bc721413a0e348b918104f74735b38a2f0fa24d6faaf4597eff803ef931a6c], [70bc721413a0e348b918104f74735b38a2f0fa24d6faaf4597eff803ef931a6c]]\nactual [[8c19ff215f417b48484c90f25f7bbb2482d1efe6743c38f9f5fefe7b48684b52], [8c19ff215f417b48484c90f25f7bbb2482d1efe6743c38f9f5fefe7b48684b52]]"
+    },
+    {
+      "id": "rep-2/0",
+      "task": "rep-2",
+      "family": "repair",
+      "batch": "R fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2\nF1\noperand N2 1 N0",
+      "stage": "edit",
+      "diagnostic": "code XAX.WORKSPACE.BATCH\nentity batch\nrule WORKSPACE-BATCH-OPERAND\nexpected an operand of the node\nactual 81"
+    },
+    {
+      "id": "rep-3/0",
+      "task": "rep-3",
+      "family": "repair",
+      "batch": "R fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2\nF0\nconst N1 120",
+      "stage": "edit",
+      "diagnostic": "code XAX.WORKSPACE.BATCH\nentity batch\nrule WORKSPACE-BATCH-NODE\nexpected a constant node\nactual 76"
+    },
+    {
+      "id": "rep-4/0",
+      "task": "rep-4",
+      "family": "repair",
+      "batch": "R fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2\nF3\nconst N4 3",
+      "stage": "edit",
+      "diagnostic": "code XAX.WORKSPACE.BATCH\nentity batch\nrule WORKSPACE-BATCH-NODE\nexpected a constant node\nactual 76"
+    },
+    {
+      "id": "rep-5/0",
+      "task": "rep-5",
+      "family": "repair",
+      "batch": "R fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2\nF2\nop N2 sub.wrap",
+      "stage": "edit",
+      "diagnostic": "code XAX.WORKSPACE.UNSUPPORTED_MUTATION\nentity e4e5cb2ee609e030a29b2e5be283e808a2bad9b42fe6ff06077f4f417917c65f\nrule WORKSPACE-OP-CONTRACT-PRESERVED\nexpected wrapping arithmetic replacement\nactual 2"
+    },
+    {
+      "id": "stl-1/0",
+      "task": "stl-1",
+      "family": "stale-root",
+      "batch": "R 0d8ac218ba64c7a375229c313cbb8c758b6169c084e4bcdfb37a2a1df0daf5c7\nF2\nconst N1 2",
+      "stage": "edit",
+      "diagnostic": "code XAX.WORKSPACE.BATCH\nentity batch\nrule WORKSPACE-BATCH-NODE\nexpected a constant node\nactual 76"
+    },
+    {
+      "id": "stl-2/0",
+      "task": "stl-2",
+      "family": "stale-root",
+      "batch": "R 480c83ab124a37e1abb51d7fa55203f52ebc1e6435737a7248753e83e4192b9c\nF2\nconst N3 9",
+      "stage": "edit",
+      "diagnostic": "code XAX.WORKSPACE.BATCH\nentity batch\nrule WORKSPACE-BATCH-NODE\nexpected a constant node\nactual 76"
+    },
+    {
+      "id": "stl-3/0",
+      "task": "stl-3",
+      "family": "stale-root",
+      "batch": "R e1cf09c501b605dfec3d96cb85ffa323d5513a866f9e163f72dc9f44e137f37a\nF1\nconst N1 11",
+      "stage": "edit",
+      "diagnostic": "code XAX.WORKSPACE.BATCH\nentity batch\nrule WORKSPACE-BATCH-NODE\nexpected a constant node\nactual 76"
+    },
+    {
+      "id": "stl-4/0",
+      "task": "stl-4",
+      "family": "stale-root",
+      "batch": "R e8fe469dadbf360a7912d23245c317c3f92f9d5fb9a56ba042189f1c4e21f475\nF0\nconst N1 100",
+      "stage": "edit",
+      "diagnostic": "code XAX.WORKSPACE.BATCH\nentity batch\nrule WORKSPACE-BATCH-NODE\nexpected a constant node\nactual 76"
+    },
+    {
+      "id": "stl-5/0",
+      "task": "stl-5",
+      "family": "stale-root",
+      "batch": "R f502dc889ebb61f4edde79bd8dc85b7775399d49c090cb561e7a0d7b060442f6\nF3\nconst N4 2",
+      "stage": "edit",
+      "diagnostic": "code XAX.WORKSPACE.BATCH\nentity batch\nrule WORKSPACE-BATCH-NODE\nexpected a constant node\nactual 76"
+    },
+    {
+      "id": "opt-1/1",
+      "task": "opt-1",
+      "family": "optimization",
+      "batch": "R 4524fd1f864c1df466549ec9228b084d33b78ece8c1ed4c7e97fbc23209b7e63\nF1\noperand N3 0 P0\noperand N7 0 N3\ndelete N1\ndelete N5\n",
+      "stage": "edit",
+      "diagnostic": "code XAX.WORKSPACE.DELETE_USE_CONFLICT\nentity b4dd1fb42cdd9d7511dd53ea716a367c6e3ff4d34967c4e22af2ed01b74d6111\nrule WORKSPACE-DELETE-NODE-UNUSED\nexpected zero semantic uses\nactual (1, 0, 1, 0)"
+    },
+    {
+      "id": "opt-2/0",
+      "task": "opt-2",
+      "family": "optimization",
+      "batch": "R 5ddc7ddea33c9088de8f452b415ab4440a8cacd157a7a84f01b6522f8f2dc413\nF3\nedge N2 1 5 N0",
+      "stage": "edit",
+      "diagnostic": "code XAX.WORKSPACE.BATCH\nentity batch\nrule WORKSPACE-BATCH-EDGE\nexpected an edge argument of the anchor's block\nactual 80"
+    },
+    {
+      "id": "opt-2/1",
+      "task": "opt-2",
+      "family": "optimization",
+      "batch": "R 5ddc7ddea33c9088de8f452b415ab4440a8cacd157a7a84f01b6522f8f2dc413\nF3\nedge N2 1 0 N0\ndelete N1\n",
+      "stage": "edit",
+      "diagnostic": "code XAX.WORKSPACE.DELETE_USE_CONFLICT\nentity f4739b25efc403a5e36712dc2592bd42044cccc3d635646513186ede2ac85697\nrule WORKSPACE-DELETE-NODE-UNUSED\nexpected zero semantic uses\nactual (1, 0, 1, 0)"
+    },
+    {
+      "id": "opt-3/0",
+      "task": "opt-3",
+      "family": "optimization",
+      "batch": "R fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2\nF1\ndefine @main\n(T0,T1)->(T2,T0,T1)\nB0(P0:T0,P1:T1)\nN0 constant 137 -> T2\nN1 call.foreign entity=8718568ef087172920355a78db42489d2d7c3391463aebb73164f523cb03e5e4 N0 P0 -> T0\nN2 constant 0 -> T2\nret N2 N1 P1\nT0 form3 ea03b918f20d0a81a33884ee817f029b0acdbece68ae2d7bd3eeb935ccf3485b\nT1 form3 c0bccc4581f6497319c020d4f090f292851eaca295e91a3814668574aa3ec567\nT2 bits64\nend\nreplace F1 @main",
+      "stage": "verify",
+      "diagnostic": "code XAX.FOREIGN.CALL\nentity e9448524ac307b34cd480de5262916e3a630ec52c839fb9ebf767edd195f31a0\nrule FOREIGN-CALL-CONTRACT\nexpected [[70bc721413a0e348b918104f74735b38a2f0fa24d6faaf4597eff803ef931a6c, ea03b918f20d0a81a33884ee817f029b0acdbece68ae2d7bd3eeb935ccf3485b], [ea03b918f20d0a81a33884ee817f029b0acdbece68ae2d7bd3eeb935ccf3485b]]\nactual [[8c19ff215f417b48484c90f25f7bbb2482d1efe6743c38f9f5fefe7b48684b52, ea03b918f20d0a81a33884ee817f029b0acdbece68ae2d7bd3eeb935ccf3485b], [ea03b918f20d0a81a33884ee817f029b0acdbece68ae2d7bd3eeb935ccf3485b]]"
+    },
+    {
+      "id": "opt-4/0",
+      "task": "opt-4",
+      "family": "optimization",
+      "batch": "R fdc26c0f0df3535daafebde218e7aab3a7e250338dc0d8a38d2fa0fdac4c6b50\nF0\nedge N6 0 7 N2",
+      "stage": "edit",
+      "diagnostic": "code XAX.WORKSPACE.BATCH\nentity batch\nrule WORKSPACE-BATCH-EDGE\nexpected an edge argument of the anchor's block\nactual 80"
+    },
+    {
+      "id": "opt-4/1",
+      "task": "opt-4",
+      "family": "optimization",
+      "batch": "R fdc26c0f0df3535daafebde218e7aab3a7e250338dc0d8a38d2fa0fdac4c6b50\nF0\nedge N6 0 2 N2\ndelete N4\n",
+      "stage": "edit",
+      "diagnostic": "code XAX.WORKSPACE.DELETE_USE_CONFLICT\nentity 204d53e1850c88d9611d9e5549a7d15a021787a4d5247d1bdcd9b599ed76c945\nrule WORKSPACE-DELETE-NODE-UNUSED\nexpected zero semantic uses\nactual (1, 2, 2, 0)"
+    },
+    {
+      "id": "opt-5/1",
+      "task": "opt-5",
+      "family": "optimization",
+      "batch": "R d269fb9409bd4178bafbd13e80c8187f105bf400ee34bb0f42696dd2c73fb436\nF2\noperand N5 0 N1\ndelete N3\n",
+      "stage": "edit",
+      "diagnostic": "code XAX.WORKSPACE.DELETE_USE_CONFLICT\nentity 9699c107048e96887d1b12c0cc6acb0f80e9f7efa0aedbba29d120c4f1393805\nrule WORKSPACE-DELETE-NODE-UNUSED\nexpected zero semantic uses\nactual (1, 0, 3, 0)"
+    }
+  ]
+}

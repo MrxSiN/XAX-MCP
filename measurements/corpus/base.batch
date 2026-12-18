@@ -1,0 +1,58 @@
+R 572f683e22d94efe404b5b73f59b85edfd3e6ccbd2614342fdf58fe66cb61587
+F0
+define @sum
+(T0)->(T0)
+B0(P0:T0)
+N0 constant 0 -> T0
+br B1(P0,N0,N0)
+B1(P1:T0,P2:T0,P3:T0)
+N1 int.compare P2 P1 -> T1 [3]
+cbr N1 B2(P1,P2,P3) B3(P3)
+B2(P4:T0,P5:T0,P6:T0)
+N2 add.wrap P6 P5 -> T0
+N3 constant 1 -> T0
+N4 add.wrap P5 N3 -> T0
+br B1(P4,N4,N2)
+B3(P7:T0)
+ret P7
+T0 bits32
+T1 bits1
+end
+define @scale
+(T0)->(T0)
+B0(P0:T0)
+N0 constant 3 -> T0
+N1 mul.wrap P0 N0 -> T0
+N2 constant 2 -> T0
+N3 add.wrap N1 N2 -> T0
+ret N3
+T0 bits32
+end
+define @clamp
+(T0)->(T0)
+B0(P0:T0)
+N0 constant 200 -> T0
+N1 int.compare P0 N0 -> T1 [3]
+cbr N1 B1(P0) B2(N0)
+B1(P1:T0)
+ret P1
+B2(P2:T0)
+ret P2
+T0 bits32
+T1 bits1
+end
+define @main
+(T0,T1)->(T2,T0,T1)
+B0(P0:T0,P1:T1)
+N0 constant 10 -> T2
+N1 call.direct entity=@sum N0 -> T2
+N2 call.direct entity=@scale N1 -> T2
+N3 call.direct entity=@clamp N2 -> T2
+N4 call.foreign entity=8718568ef087172920355a78db42489d2d7c3391463aebb73164f523cb03e5e4 N3 P0 -> T0
+N5 constant 0 -> T2
+ret N5 N4 P1
+T0 form3 ea03b918f20d0a81a33884ee817f029b0acdbece68ae2d7bd3eeb935ccf3485b
+T1 form3 c0bccc4581f6497319c020d4f090f292851eaca295e91a3814668574aa3ec567
+T2 bits32
+end
+replace F0 @main

@@ -1,0 +1,103 @@
+R {root}
+{main}
+define @square
+(T0)->(T0)
+B0(P0:T0)
+N0 mul.wrap P0 P0 -> T0
+ret N0
+T0 bits32
+end
+define @cube
+(T0)->(T0)
+B0(P0:T0)
+N0 mul.wrap P0 P0 -> T0
+N1 mul.wrap N0 P0 -> T0
+ret N1
+T0 bits32
+end
+define @average
+(T0,T0)->(T0)
+B0(P0:T0,P1:T0)
+N0 add.wrap P0 P1 -> T0
+N1 constant 2 -> T0
+N2 udiv N0 N1 -> T0
+ret N2
+T0 bits32
+end
+define @absdiff
+(T0,T0)->(T0)
+B0(P0:T0,P1:T0)
+N0 int.compare P0 P1 -> T1 [3]
+cbr N0 B1(P0,P1) B2(P0,P1)
+B1(P2:T0,P3:T0)
+N1 sub.wrap P3 P2 -> T0
+ret N1
+B2(P4:T0,P5:T0)
+N2 sub.wrap P4 P5 -> T0
+ret N2
+T0 bits32
+T1 bits1
+end
+define @max
+(T0,T0)->(T0)
+B0(P0:T0,P1:T0)
+N0 int.compare P0 P1 -> T1 [3]
+cbr N0 B1(P1) B1(P0)
+B1(P2:T0)
+ret P2
+T0 bits32
+T1 bits1
+end
+define @min
+(T0,T0)->(T0)
+B0(P0:T0,P1:T0)
+N0 int.compare P0 P1 -> T1 [3]
+cbr N0 B1(P0) B1(P1)
+B1(P2:T0)
+ret P2
+T0 bits32
+T1 bits1
+end
+define @floor
+(T0)->(T0)
+B0(P0:T0)
+N0 constant 10 -> T0
+N1 int.compare P0 N0 -> T1 [3]
+cbr N1 B1(N0) B1(P0)
+B1(P1:T0)
+ret P1
+T0 bits32
+T1 bits1
+end
+define @inrange
+(T0,T0,T0)->(T0)
+B0(P0:T0,P1:T0,P2:T0)
+N0 constant 0 -> T0
+N1 int.compare P0 P1 -> T1 [3]
+cbr N1 B1(N0) B2(P0,P2)
+B1(P3:T0)
+ret P3
+B2(P4:T0,P5:T0)
+N2 int.compare P4 P5 -> T1 [3]
+N3 int.zero.extend N2 -> T0
+ret N3
+T0 bits32
+T1 bits1
+end
+define @wrap
+(T0)->(T0)
+B0(P0:T0)
+N0 constant 360 -> T0
+N1 urem P0 N0 -> T0
+ret N1
+T0 bits32
+end
+member @square
+member @cube
+member @average
+member @absdiff
+member @max
+member @min
+member @floor
+member @inrange
+member @wrap
