@@ -2,7 +2,7 @@
 #   -Build      : derive the repair corpus from the task corpus; every broken batch must be rejected natively
 #   -Trial N    : one attempt per case and arm (turn limit 4), order shuffled by N
 #   -Summarize  : the design's decision rule over the raw records
-param([switch]$Build, [int]$Trial = 0, [string[]]$Arms = @('minimal', 'near'), [string]$Summarize = '')
+param([switch]$Build, [int]$Trial = 0, [string[]]$Arms = @('minimal', 'near'), [string]$Summarize = '', [string]$PayloadFor = '', [string]$PayloadKind = 'minimal', [string]$Store = '')
 $ErrorActionPreference = 'Stop'
 Import-Module (Join-Path $PSScriptRoot 'Harness.psm1') -Force
 $repo = Split-Path -Parent $PSScriptRoot
@@ -69,6 +69,8 @@ if ($Build) {
 }
 
 $cases = (Get-Content $casesPath -Raw | ConvertFrom-Json).cases
+# -PayloadFor <case>: print that case's payload for the store an episode starts from (used by ws.ps1).
+if ($PayloadFor) { New-Payload $Store ($cases | Where-Object id -eq $PayloadFor) $PayloadKind; return }
 
 if ($Summarize) {
   $all = Get-ChildItem $raw -Filter *.ndjson | ForEach-Object { Get-Content $_ | ConvertFrom-Json }

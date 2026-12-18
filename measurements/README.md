@@ -22,6 +22,16 @@ pwsh measurements/oi64.ps1 -Policy cas -Agents 2 -Trial 1   # each of cas/entity
 
 Raw records go to `build/measurements/`; the run's evidence copies them under `docs/evidence/`.
 
+### Subscription mode (Claude Code subagents)
+
+Without an API key, an episode runs as a Claude Code subagent (Haiku, effort `low`) on the user's subscription, which
+measures what a subscriber actually spends, client overhead included. `ws.ps1 -Prepare` makes the episode folder; the
+subagent is told only to run `ws.ps1 -Episode <dir> prompt` and follow it, so it reaches the store through `view`,
+`submit` and `run` (six calls at most); `ws.ps1 ... score` scores the folder, and `usage.ps1` sums every request's
+input, output and cache tokens from the subagent's transcript. A four-episode pilot on 2026-12-18 (one per #5 arm)
+completed all four at the exact target root with 6-7 requests, about 2k output and 340k-460k cache-read tokens each:
+the client's own context, not the task, dominates.
+
 ## Corpus
 
 `corpus/base.batch` turns the native seed into a four-function program (main exits with clamp(scale(sum(10))) =

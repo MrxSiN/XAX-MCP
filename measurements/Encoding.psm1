@@ -117,7 +117,7 @@ function Get-ArmGuide($Codec) {
   } else {
     'Handles: functions F<n>, nodes N<n>, block parameters P<n>, types T<n>, blocks B<n>; a node result N<n>.R<k>.'
   }
-  if ($Codec.framing -eq 'packet') { $g += ' Framing: every line of a view and of a batch is written <UTF-8 byte length of the line>|<line>; a batch with a wrong length is rejected.' }
+  if ($Codec.framing -eq 'packet') { $g += ' Framing: every line of a view and of a batch is written <UTF-8 byte length of the line>|<line>; a batch with a wrong length is rejected. A view selector is a bare handle without a prefix.' }
   $g
 }
 
