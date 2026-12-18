@@ -1,0 +1,615 @@
+{
+  "schema": "xax-mcp-measurement-corpus-v1",
+  "compiler": {
+    "commit": "3762d8b4b382b447a671582c266317bb689785ba",
+    "seed_sha256": "ead142ec1e4eca0a6f2283de3860646b6d3fbd86c966ac37419e4ea01c0b1019"
+  },
+  "base": {
+    "path": "measurements/corpus/stores/base.xax",
+    "bytes": 3810,
+    "sha256": "bc7e6d6fabbfd6d9eed9935d64e223d16117cb329be8117c90c0d03302bce6d9",
+    "root": "fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2"
+  },
+  "tasks": [
+    {
+      "id": "lit-1",
+      "family": "literal-op",
+      "exit": 200,
+      "start": {
+        "path": "measurements/corpus/stores/lit-1-start.xax",
+        "bytes": 3810,
+        "sha256": "bc7e6d6fabbfd6d9eed9935d64e223d16117cb329be8117c90c0d03302bce6d9",
+        "root": "fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2"
+      },
+      "target": {
+        "path": "measurements/corpus/stores/lit-1-target.xax",
+        "bytes": 3811,
+        "sha256": "28688dc7f103da5def7d18f5766a10d15805f32e4acefeeb6ad490298234b911",
+        "root": "0d8ac218ba64c7a375229c313cbb8c758b6169c084e4bcdfb37a2a1df0daf5c7"
+      }
+    },
+    {
+      "id": "lit-2",
+      "family": "literal-op",
+      "exit": 92,
+      "start": {
+        "path": "measurements/corpus/stores/lit-2-start.xax",
+        "bytes": 3810,
+        "sha256": "bc7e6d6fabbfd6d9eed9935d64e223d16117cb329be8117c90c0d03302bce6d9",
+        "root": "fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2"
+      },
+      "target": {
+        "path": "measurements/corpus/stores/lit-2-target.xax",
+        "bytes": 3669,
+        "sha256": "4a8866eccf33564276e109a544274a8d8ac95bbfbfd72cab039efec7849bf6c1",
+        "root": "5096a2bb24ea0d30bd0e15a11e01470ac03a26aaab33146291d787e1b7f7276a"
+      }
+    },
+    {
+      "id": "lit-3",
+      "family": "literal-op",
+      "exit": 144,
+      "start": {
+        "path": "measurements/corpus/stores/lit-3-start.xax",
+        "bytes": 3810,
+        "sha256": "bc7e6d6fabbfd6d9eed9935d64e223d16117cb329be8117c90c0d03302bce6d9",
+        "root": "fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2"
+      },
+      "target": {
+        "path": "measurements/corpus/stores/lit-3-target.xax",
+        "bytes": 3810,
+        "sha256": "1d24b11230f95ab8800929b3874b74d1d48ca200a171a7e8547c892e6638fa19",
+        "root": "f4963268e8753b9706dc1f50db08e00dc4a7b10c3674d73f908961b02239bed8"
+      }
+    },
+    {
+      "id": "lit-4",
+      "family": "literal-op",
+      "exit": 50,
+      "start": {
+        "path": "measurements/corpus/stores/lit-4-start.xax",
+        "bytes": 3810,
+        "sha256": "bc7e6d6fabbfd6d9eed9935d64e223d16117cb329be8117c90c0d03302bce6d9",
+        "root": "fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2"
+      },
+      "target": {
+        "path": "measurements/corpus/stores/lit-4-target.xax",
+        "bytes": 3810,
+        "sha256": "de136d63b67ae3234c32c8a50c9f9d1d40804a09d4e0d6bb2d73b21c96e8515b",
+        "root": "e1cf09c501b605dfec3d96cb85ffa323d5513a866f9e163f72dc9f44e137f37a"
+      }
+    },
+    {
+      "id": "lit-5",
+      "family": "literal-op",
+      "exit": 100,
+      "start": {
+        "path": "measurements/corpus/stores/lit-5-start.xax",
+        "bytes": 3810,
+        "sha256": "bc7e6d6fabbfd6d9eed9935d64e223d16117cb329be8117c90c0d03302bce6d9",
+        "root": "fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2"
+      },
+      "target": {
+        "path": "measurements/corpus/stores/lit-5-target.xax",
+        "bytes": 3810,
+        "sha256": "58e60af6b027f0f9b678d574e3c403f4cf6555c8120b6919038541cb993e6051",
+        "root": "8637fc5689aa2eb268002eed65a750951d15eb098c3aac8514fbabbf63eb8fb5"
+      }
+    },
+    {
+      "id": "ctl-1",
+      "family": "control",
+      "exit": 45,
+      "start": {
+        "path": "measurements/corpus/stores/ctl-1-start.xax",
+        "bytes": 3810,
+        "sha256": "bc7e6d6fabbfd6d9eed9935d64e223d16117cb329be8117c90c0d03302bce6d9",
+        "root": "fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2"
+      },
+      "target": {
+        "path": "measurements/corpus/stores/ctl-1-target.xax",
+        "bytes": 3811,
+        "sha256": "ec579ec7f563fb9797e5320ccf38a39a9f160e6b612a5eb171da9aad8f03ac9a",
+        "root": "ba0e578fc8d85b2bb7780f075f2c2a10987af19b5b66b52a61737baadea94079"
+      }
+    },
+    {
+      "id": "ctl-2",
+      "family": "control",
+      "exit": 32,
+      "start": {
+        "path": "measurements/corpus/stores/ctl-2-start.xax",
+        "bytes": 3810,
+        "sha256": "bc7e6d6fabbfd6d9eed9935d64e223d16117cb329be8117c90c0d03302bce6d9",
+        "root": "fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2"
+      },
+      "target": {
+        "path": "measurements/corpus/stores/ctl-2-target.xax",
+        "bytes": 3810,
+        "sha256": "25a0cdab1d318ea8ed098394843ec1e602fae3f531e6768e6602c1b8c736170f",
+        "root": "cd46c740b89282eede0c1ed2a1249f0678a65b38f9f71a3b1a0740296864db42"
+      }
+    },
+    {
+      "id": "ctl-3",
+      "family": "control",
+      "exit": 200,
+      "start": {
+        "path": "measurements/corpus/stores/ctl-3-start.xax",
+        "bytes": 3810,
+        "sha256": "bc7e6d6fabbfd6d9eed9935d64e223d16117cb329be8117c90c0d03302bce6d9",
+        "root": "fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2"
+      },
+      "target": {
+        "path": "measurements/corpus/stores/ctl-3-target.xax",
+        "bytes": 3811,
+        "sha256": "068c79c9f2dcec5b6b4c04f692856f01fad9d0752df3cb602c178a95e95468de",
+        "root": "22126a1e716388ecb4a83876604557715aea455ecfe6ad4fcbdf2752dffd2011"
+      }
+    },
+    {
+      "id": "ctl-4",
+      "family": "control",
+      "exit": 45,
+      "start": {
+        "path": "measurements/corpus/stores/ctl-4-start.xax",
+        "bytes": 3810,
+        "sha256": "bc7e6d6fabbfd6d9eed9935d64e223d16117cb329be8117c90c0d03302bce6d9",
+        "root": "fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2"
+      },
+      "target": {
+        "path": "measurements/corpus/stores/ctl-4-target.xax",
+        "bytes": 3811,
+        "sha256": "f795d34435abc1164513ec89f58b37b30ba6fa08ba0005efe524b6676f8061e0",
+        "root": "10639f12f5363337e3bbe46563b5b3e8ea2e2eb663b0fea482438a230a0d9bb5"
+      }
+    },
+    {
+      "id": "ctl-5",
+      "family": "control",
+      "exit": 2,
+      "start": {
+        "path": "measurements/corpus/stores/ctl-5-start.xax",
+        "bytes": 3810,
+        "sha256": "bc7e6d6fabbfd6d9eed9935d64e223d16117cb329be8117c90c0d03302bce6d9",
+        "root": "fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2"
+      },
+      "target": {
+        "path": "measurements/corpus/stores/ctl-5-target.xax",
+        "bytes": 3810,
+        "sha256": "cdc40b5ed3971c9f3fe09d77dbe39a2899221f714c226d8a74f01dc69caac746",
+        "root": "4b05815cdfa8d5c22cc653d1aef35d90c06575f5d10f8abe0ba11c3c85ef9ce9"
+      }
+    },
+    {
+      "id": "new-1",
+      "family": "creation",
+      "exit": 125,
+      "start": {
+        "path": "measurements/corpus/stores/new-1-start.xax",
+        "bytes": 3810,
+        "sha256": "bc7e6d6fabbfd6d9eed9935d64e223d16117cb329be8117c90c0d03302bce6d9",
+        "root": "fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2"
+      },
+      "target": {
+        "path": "measurements/corpus/stores/new-1-target.xax",
+        "bytes": 2312,
+        "sha256": "39decfb7bf15aa63dc44530f604603ce92c2318d73339cf24fbc19a026dde91f",
+        "root": "893132db586223f7468ff402adf0062be1354c54235b9108c52aa9f243dee2ef"
+      }
+    },
+    {
+      "id": "new-2",
+      "family": "creation",
+      "exit": 274,
+      "start": {
+        "path": "measurements/corpus/stores/new-2-start.xax",
+        "bytes": 3810,
+        "sha256": "bc7e6d6fabbfd6d9eed9935d64e223d16117cb329be8117c90c0d03302bce6d9",
+        "root": "fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2"
+      },
+      "target": {
+        "path": "measurements/corpus/stores/new-2-target.xax",
+        "bytes": 3600,
+        "sha256": "c300957df4475950073de02c2f640faca85cfb6c4fcb9d5a8da106241fb5bfb4",
+        "root": "ea6376aed55f5dff71d2026a3449ac01948e3d3229f1901ef8473f017f69d33b"
+      }
+    },
+    {
+      "id": "new-3",
+      "family": "creation",
+      "exit": 120,
+      "start": {
+        "path": "measurements/corpus/stores/new-3-start.xax",
+        "bytes": 3810,
+        "sha256": "bc7e6d6fabbfd6d9eed9935d64e223d16117cb329be8117c90c0d03302bce6d9",
+        "root": "fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2"
+      },
+      "target": {
+        "path": "measurements/corpus/stores/new-3-target.xax",
+        "bytes": 2645,
+        "sha256": "b07ad58ec55ce06bb7667d03e68ee0783ff8cc704830bf68b6b3e8f9461d010c",
+        "root": "2aa7cc7e9847bf1ab80c5bda0b56a991e96a9954d46736a1bccac1452e635abc"
+      }
+    },
+    {
+      "id": "new-4",
+      "family": "creation",
+      "exit": 136,
+      "start": {
+        "path": "measurements/corpus/stores/new-4-start.xax",
+        "bytes": 3810,
+        "sha256": "bc7e6d6fabbfd6d9eed9935d64e223d16117cb329be8117c90c0d03302bce6d9",
+        "root": "fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2"
+      },
+      "target": {
+        "path": "measurements/corpus/stores/new-4-target.xax",
+        "bytes": 4155,
+        "sha256": "f062ee707109ffab58f2c7057015eb29dca68774165be2bdaf52e16a9def9009",
+        "root": "facff812ba0855c36763fc28dc321ba9d84b8c1c725810de6c6d3beb20a02aa4"
+      }
+    },
+    {
+      "id": "new-5",
+      "family": "creation",
+      "exit": 55,
+      "start": {
+        "path": "measurements/corpus/stores/new-5-start.xax",
+        "bytes": 3810,
+        "sha256": "bc7e6d6fabbfd6d9eed9935d64e223d16117cb329be8117c90c0d03302bce6d9",
+        "root": "fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2"
+      },
+      "target": {
+        "path": "measurements/corpus/stores/new-5-target.xax",
+        "bytes": 2695,
+        "sha256": "0e2bea97c877ebc569c5b3a00913f66916af1afb4f740e4c0c5b83ae9288d698",
+        "root": "4cde9bf7c2923209d296bb645f786ba3f4f2bdfbc93b2b95aec7fec805ee1676"
+      }
+    },
+    {
+      "id": "rep-1",
+      "family": "repair",
+      "exit": 47,
+      "start": {
+        "path": "measurements/corpus/stores/rep-1-start.xax",
+        "bytes": 3810,
+        "sha256": "bc7e6d6fabbfd6d9eed9935d64e223d16117cb329be8117c90c0d03302bce6d9",
+        "root": "fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2"
+      },
+      "broken": {
+        "batch": "R fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2\nF2\ndelete N0",
+        "stage": "edit",
+        "diagnostic": "code XAX.WORKSPACE.DELETE_USE_CONFLICT\nentity e4e5cb2ee609e030a29b2e5be283e808a2bad9b42fe6ff06077f4f417917c65f\nrule WORKSPACE-DELETE-NODE-UNUSED\nexpected zero semantic uses\nactual (1, 0, 0, 0)"
+      },
+      "target": {
+        "path": "measurements/corpus/stores/rep-1-target.xax",
+        "bytes": 3809,
+        "sha256": "238a7605c980b5cf17b0e726fbdbdb3f69a4c1dfc8aed75403df70b24bf9ed16",
+        "root": "4a144ba914e18039ea56a0b0a072e5d419ccd1cb753598f716f94e67e47cda04"
+      }
+    },
+    {
+      "id": "rep-2",
+      "family": "repair",
+      "exit": 32,
+      "start": {
+        "path": "measurements/corpus/stores/rep-2-start.xax",
+        "bytes": 3810,
+        "sha256": "bc7e6d6fabbfd6d9eed9935d64e223d16117cb329be8117c90c0d03302bce6d9",
+        "root": "fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2"
+      },
+      "broken": {
+        "batch": "R fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2\nF1\noperand N2 1 N0",
+        "stage": "edit",
+        "diagnostic": "code XAX.WORKSPACE.BATCH\nentity batch\nrule WORKSPACE-BATCH-OPERAND\nexpected an operand of the node\nactual 81"
+      },
+      "target": {
+        "path": "measurements/corpus/stores/rep-2-target.xax",
+        "bytes": 3810,
+        "sha256": "25a0cdab1d318ea8ed098394843ec1e602fae3f531e6768e6602c1b8c736170f",
+        "root": "cd46c740b89282eede0c1ed2a1249f0678a65b38f9f71a3b1a0740296864db42"
+      }
+    },
+    {
+      "id": "rep-3",
+      "family": "repair",
+      "exit": 120,
+      "start": {
+        "path": "measurements/corpus/stores/rep-3-start.xax",
+        "bytes": 3810,
+        "sha256": "bc7e6d6fabbfd6d9eed9935d64e223d16117cb329be8117c90c0d03302bce6d9",
+        "root": "fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2"
+      },
+      "broken": {
+        "batch": "R fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2\nF0\nconst N1 120",
+        "stage": "edit",
+        "diagnostic": "code XAX.WORKSPACE.BATCH\nentity batch\nrule WORKSPACE-BATCH-NODE\nexpected a constant node\nactual 76"
+      },
+      "target": {
+        "path": "measurements/corpus/stores/rep-3-target.xax",
+        "bytes": 3811,
+        "sha256": "f0182570e823d54d176d82c57e9f53bdf512a266f505baa9a981f107c12b4236",
+        "root": "09f491c7b9d1ead2a8471711efa8b67b26fa0095b956c31ee8802d1e40f24725"
+      }
+    },
+    {
+      "id": "rep-4",
+      "family": "repair",
+      "exit": 56,
+      "start": {
+        "path": "measurements/corpus/stores/rep-4-start.xax",
+        "bytes": 3810,
+        "sha256": "bc7e6d6fabbfd6d9eed9935d64e223d16117cb329be8117c90c0d03302bce6d9",
+        "root": "fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2"
+      },
+      "broken": {
+        "batch": "R fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2\nF3\nconst N4 3",
+        "stage": "edit",
+        "diagnostic": "code XAX.WORKSPACE.BATCH\nentity batch\nrule WORKSPACE-BATCH-NODE\nexpected a constant node\nactual 76"
+      },
+      "target": {
+        "path": "measurements/corpus/stores/rep-4-target.xax",
+        "bytes": 3701,
+        "sha256": "6ab607d60694f45d22a3ad84e1ef1dae4f22f515c17f2c98bea34a591b58b2f6",
+        "root": "717a62b5ef383b4cfe5cf1bc6c5d0366f7a71187f9d9722216611b4333943477"
+      }
+    },
+    {
+      "id": "rep-5",
+      "family": "repair",
+      "exit": 133,
+      "start": {
+        "path": "measurements/corpus/stores/rep-5-start.xax",
+        "bytes": 3810,
+        "sha256": "bc7e6d6fabbfd6d9eed9935d64e223d16117cb329be8117c90c0d03302bce6d9",
+        "root": "fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2"
+      },
+      "broken": {
+        "batch": "R fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2\nF2\ntype N3 T1",
+        "stage": "edit",
+        "diagnostic": "code XAX.WORKSPACE.BATCH\nentity batch\nrule WORKSPACE-BATCH-TYPE\nexpected T<i> of the function's view\nactual 78"
+      },
+      "target": {
+        "path": "measurements/corpus/stores/rep-5-target.xax",
+        "bytes": 3810,
+        "sha256": "699b9e891feed39b3a2485c33ce35659dfae955c1af61213237b7b87c50ee83b",
+        "root": "bb6e13e58a3e53247dd979093552897b07152291422fd0693bff00289e89f173"
+      }
+    },
+    {
+      "id": "stl-1",
+      "family": "stale-root",
+      "exit": 134,
+      "start": {
+        "path": "measurements/corpus/stores/stl-1-start.xax",
+        "bytes": 3810,
+        "sha256": "bc7e6d6fabbfd6d9eed9935d64e223d16117cb329be8117c90c0d03302bce6d9",
+        "root": "fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2"
+      },
+      "stale_view": "R fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2\nF2 e4e5cb2ee609e030a29b2e5be283e808a2bad9b42fe6ff06077f4f417917c65f\n(T0)->(T0)\nB0(P0:T0)\nN0 constant 3 -> T0\nN1 mul.wrap P0 N0 -> T0\nN2 constant 2 -> T0\nN3 add.wrap N1 N2 -> T0\nret N3\nT0 bits32",
+      "current": {
+        "path": "measurements/corpus/stores/stl-1-current.xax",
+        "bytes": 3811,
+        "sha256": "28688dc7f103da5def7d18f5766a10d15805f32e4acefeeb6ad490298234b911",
+        "root": "0d8ac218ba64c7a375229c313cbb8c758b6169c084e4bcdfb37a2a1df0daf5c7"
+      },
+      "target": {
+        "path": "measurements/corpus/stores/stl-1-target.xax",
+        "bytes": 3669,
+        "sha256": "8b58e73fd876c55f60408f7f6856d937be03e2620094fb6d7a135c44aa6bc36f",
+        "root": "f1fb5ac57abd715ac170f56f4a5a38f989d93bf81fea1225b1ca1a08db4f09c2"
+      }
+    },
+    {
+      "id": "stl-2",
+      "family": "stale-root",
+      "exit": 93,
+      "start": {
+        "path": "measurements/corpus/stores/stl-2-start.xax",
+        "bytes": 3810,
+        "sha256": "bc7e6d6fabbfd6d9eed9935d64e223d16117cb329be8117c90c0d03302bce6d9",
+        "root": "fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2"
+      },
+      "stale_view": "R fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2\nF2 e4e5cb2ee609e030a29b2e5be283e808a2bad9b42fe6ff06077f4f417917c65f\n(T0)->(T0)\nB0(P0:T0)\nN0 constant 3 -> T0\nN1 mul.wrap P0 N0 -> T0\nN2 constant 2 -> T0\nN3 add.wrap N1 N2 -> T0\nret N3\nT0 bits32",
+      "current": {
+        "path": "measurements/corpus/stores/stl-2-current.xax",
+        "bytes": 3811,
+        "sha256": "05b96c94e17491551448c707ac73413f6b4b7478f8c5b4d8d86c8b22832155c6",
+        "root": "480c83ab124a37e1abb51d7fa55203f52ebc1e6435737a7248753e83e4192b9c"
+      },
+      "target": {
+        "path": "measurements/corpus/stores/stl-2-target.xax",
+        "bytes": 3810,
+        "sha256": "055a964efd91335353746faadfdf8852f8dadc23c54c76473d34ae23c7e78a3a",
+        "root": "c5bb0f65519caa834a0cefb1c009db9369e56cfd44dbbbb8694608e166913c49"
+      }
+    },
+    {
+      "id": "stl-3",
+      "family": "stale-root",
+      "exit": 60,
+      "start": {
+        "path": "measurements/corpus/stores/stl-3-start.xax",
+        "bytes": 3810,
+        "sha256": "bc7e6d6fabbfd6d9eed9935d64e223d16117cb329be8117c90c0d03302bce6d9",
+        "root": "fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2"
+      },
+      "stale_view": "R fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2\nF1 d8fe0a229b8fdb4e6f814da2f1197ac17e990eb6a1dc8e4f6d627b8ebefb15b1\n(T0,T1)->(T2,T0,T1)\nB0(P0:T0,P1:T1)\nN0 constant 10 -> T2\nN1 call.direct entity=F3 N0 -> T2\nN2 call.direct entity=F2 N1 -> T2\nN3 call.direct entity=F0 N2 -> T2\nN4 call.foreign entity=8718568ef087172920355a78db42489d2d7c3391463aebb73164f523cb03e5e4 N3 P0 -> T0\nN5 constant 0 -> T2\nret N5 N4 P1\nT0 form3 ea03b918f20d0a81a33884ee817f029b0acdbece68ae2d7bd3eeb935ccf3485b\nT1 form3 c0bccc4581f6497319c020d4f090f292851eaca295e91a3814668574aa3ec567\nT2 bits32",
+      "current": {
+        "path": "measurements/corpus/stores/stl-3-current.xax",
+        "bytes": 3810,
+        "sha256": "de136d63b67ae3234c32c8a50c9f9d1d40804a09d4e0d6bb2d73b21c96e8515b",
+        "root": "e1cf09c501b605dfec3d96cb85ffa323d5513a866f9e163f72dc9f44e137f37a"
+      },
+      "target": {
+        "path": "measurements/corpus/stores/stl-3-target.xax",
+        "bytes": 3810,
+        "sha256": "c5e017793e7e0eade07a6011e5be1c702003968c6ac2b8ebdacce9f25648ee07",
+        "root": "1c4464f075cd90cbd8f92812e7f04bab5d47c1b2021b0f7a517b52b6fda93310"
+      }
+    },
+    {
+      "id": "stl-4",
+      "family": "stale-root",
+      "exit": 100,
+      "start": {
+        "path": "measurements/corpus/stores/stl-4-start.xax",
+        "bytes": 3810,
+        "sha256": "bc7e6d6fabbfd6d9eed9935d64e223d16117cb329be8117c90c0d03302bce6d9",
+        "root": "fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2"
+      },
+      "stale_view": "R fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2\nF0 21e2a9b6ee436047913e969a5151efb3ad0f90ecf15e088ba192367ea7f51df4\n(T0)->(T0)\nB0(P0:T0)\nN0 constant 200 -> T0\nN1 int.compare P0 N0 -> T1 [3]\ncbr N1 B1(P0) B2(N0)\nB1(P1:T0)\nret P1\nB2(P2:T0)\nret P2\nT0 bits32\nT1 bits1",
+      "current": {
+        "path": "measurements/corpus/stores/stl-4-current.xax",
+        "bytes": 3811,
+        "sha256": "d28e279dde094ec0cdc4cbba19f6642ec8e9027fd52953a0076becb1e6e87d7a",
+        "root": "e8fe469dadbf360a7912d23245c317c3f92f9d5fb9a56ba042189f1c4e21f475"
+      },
+      "target": {
+        "path": "measurements/corpus/stores/stl-4-target.xax",
+        "bytes": 3810,
+        "sha256": "23426e6118cb1c047654c63f1ab793526c70110b50272e9f8a4ac458d8834dae",
+        "root": "e6714b197487f5bd06d167c449808ddeb7cf17e0e4979b87d7be0ae1c8f71928"
+      }
+    },
+    {
+      "id": "stl-5",
+      "family": "stale-root",
+      "exit": 102,
+      "start": {
+        "path": "measurements/corpus/stores/stl-5-start.xax",
+        "bytes": 3810,
+        "sha256": "bc7e6d6fabbfd6d9eed9935d64e223d16117cb329be8117c90c0d03302bce6d9",
+        "root": "fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2"
+      },
+      "stale_view": "R fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2\nF3 eff916dffbb8a7713e77a65aa99a768d0cab140b9faabf27e1e54c2358ee6828\n(T0)->(T0)\nB0(P0:T0)\nN0 constant 0 -> T0\nbr B1(P0,N0,N0)\nB1(P1:T0,P2:T0,P3:T0)\nN1 int.compare P2 P1 -> T1 [3]\ncbr N1 B2(P1,P2,P3) B3(P3)\nB2(P4:T0,P5:T0,P6:T0)\nN2 add.wrap P6 P5 -> T0\nN3 constant 1 -> T0\nN4 add.wrap P5 N3 -> T0\nbr B1(P4,N4,N2)\nB3(P7:T0)\nret P7\nT0 bits32\nT1 bits1",
+      "current": {
+        "path": "measurements/corpus/stores/stl-5-current.xax",
+        "bytes": 3811,
+        "sha256": "15a46121e235d71965061ab6b34bd7e839f6de21e9948dc067326a7d332e917a",
+        "root": "f502dc889ebb61f4edde79bd8dc85b7775399d49c090cb561e7a0d7b060442f6"
+      },
+      "target": {
+        "path": "measurements/corpus/stores/stl-5-target.xax",
+        "bytes": 3700,
+        "sha256": "ff3f567b98398ad6b3276846cc69ba2a7d22ca347963af00debaf723d32bd313",
+        "root": "e217bb8d89dad7a262fcf938140c0d9a789cda8e98dec78b47725bf122708a8a"
+      }
+    },
+    {
+      "id": "opt-1",
+      "family": "optimization",
+      "exit": 137,
+      "start": {
+        "path": "measurements/corpus/stores/opt-1-start.xax",
+        "bytes": 3908,
+        "sha256": "23fa0f0b0484c35747fb60465678aeac201db91a8dbc0f85425732f247b34015",
+        "root": "4524fd1f864c1df466549ec9228b084d33b78ece8c1ed4c7e97fbc23209b7e63"
+      },
+      "target": {
+        "path": "measurements/corpus/stores/opt-1-target.xax",
+        "bytes": 3810,
+        "sha256": "bc7e6d6fabbfd6d9eed9935d64e223d16117cb329be8117c90c0d03302bce6d9",
+        "root": "fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2"
+      },
+      "optimize": {
+        "role": "scale",
+        "max_nodes": 4,
+        "start_nodes": 8,
+        "target_nodes": 4
+      }
+    },
+    {
+      "id": "opt-2",
+      "family": "optimization",
+      "exit": 137,
+      "start": {
+        "path": "measurements/corpus/stores/opt-2-start.xax",
+        "bytes": 3816,
+        "sha256": "ba338c615055f2167f6d94bcfa1a84350004c472d0e6d4b0514ff839bb1a4c1a",
+        "root": "5ddc7ddea33c9088de8f452b415ab4440a8cacd157a7a84f01b6522f8f2dc413"
+      },
+      "target": {
+        "path": "measurements/corpus/stores/opt-2-target.xax",
+        "bytes": 3810,
+        "sha256": "bc7e6d6fabbfd6d9eed9935d64e223d16117cb329be8117c90c0d03302bce6d9",
+        "root": "fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2"
+      },
+      "optimize": {
+        "role": "clamp",
+        "max_nodes": 2,
+        "start_nodes": 3,
+        "target_nodes": 2
+      }
+    },
+    {
+      "id": "opt-3",
+      "family": "optimization",
+      "exit": 137,
+      "start": {
+        "path": "measurements/corpus/stores/opt-3-start.xax",
+        "bytes": 3810,
+        "sha256": "bc7e6d6fabbfd6d9eed9935d64e223d16117cb329be8117c90c0d03302bce6d9",
+        "root": "fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2"
+      },
+      "target": {
+        "path": "measurements/corpus/stores/opt-3-target.xax",
+        "bytes": 1995,
+        "sha256": "23482346f6c459090b9e57537529e6579a2017ef11fbd34fb5dec536fb5db634",
+        "root": "0377c5336a214cd4586755154650e31ee10e37a89c42dd61a4f22c7e49f44cf2"
+      },
+      "optimize": {
+        "role": "main",
+        "max_nodes": 3,
+        "start_nodes": 6,
+        "target_nodes": 3
+      }
+    },
+    {
+      "id": "opt-4",
+      "family": "optimization",
+      "exit": 137,
+      "start": {
+        "path": "measurements/corpus/stores/opt-4-start.xax",
+        "bytes": 3828,
+        "sha256": "147dc59cdd94d45d9d9370c83df71f930eede1dcceaccfcd364c2cc9f10ad69c",
+        "root": "fdc26c0f0df3535daafebde218e7aab3a7e250338dc0d8a38d2fa0fdac4c6b50"
+      },
+      "target": {
+        "path": "measurements/corpus/stores/opt-4-target.xax",
+        "bytes": 3810,
+        "sha256": "bc7e6d6fabbfd6d9eed9935d64e223d16117cb329be8117c90c0d03302bce6d9",
+        "root": "fe9b1d7605d29a5cc2d18f39df16688c7ced3a209f58de6568b03bac54c683d2"
+      },
+      "optimize": {
+        "role": "sum",
+        "max_nodes": 5,
+        "start_nodes": 7,
+        "target_nodes": 5
+      }
+    },
+    {
+      "id": "opt-5",
+      "family": "optimization",
+      "exit": 137,
+      "start": {
+        "path": "measurements/corpus/stores/opt-5-start.xax",
+        "bytes": 3722,
+        "sha256": "ee55039a8279d560a542ce182cff330d482b8f43dad86dd32fc7c78f4714fd1d",
+        "root": "d269fb9409bd4178bafbd13e80c8187f105bf400ee34bb0f42696dd2c73fb436"
+      },
+      "target": {
+        "path": "measurements/corpus/stores/opt-5-target.xax",
+        "bytes": 3673,
+        "sha256": "5d6caee85505701f486f4da732eb4f483e86239db5aee7b448c7f7c967c26598",
+        "root": "65c1b017c3e7a2738ee309de970d62809a55680e221d6775fda5fb25663bf723"
+      },
+      "optimize": {
+        "role": "scale",
+        "max_nodes": 4,
+        "start_nodes": 6,
+        "target_nodes": 4
+      }
+    }
+  ]
+}
