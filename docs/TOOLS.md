@@ -1,6 +1,9 @@
 # Current tool surface — 0.10.0
 
-Since 2026-12-06 the default server is gen7: gen6's tools, built with XAX release 0052. Only
+Since 2026-12-18 the default server is gen8: gen7's tools, built with XAX release 0057. Only
+`xax_capabilities`' `xax.pinned_commit` changed ([record](XAX_PIN_RELEASE_0057_20261218.md)).
+
+From 2026-12-06 the default server was gen7: gen6's tools, built with XAX release 0052. Only
 `xax_capabilities`' `xax.pinned_commit` changed ([record](XAX_PIN_RELEASE_0052_20261206.md)).
 
 Since 2026-12-03 the default server is gen6: gen5's tools, built with XAX release 0049. Only
