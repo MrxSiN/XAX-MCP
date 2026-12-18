@@ -1,0 +1,44 @@
+{
+  "schema": "xax-mcp-native-replay-v1",
+  "recorded": "2026-12-18",
+  "state": "Default deployment source since 2026-12-18",
+  "purpose": "Report the new XAX pin (3762d8b, release 0057) in xax_capabilities. Each batch sets the constants that hold the 40-character commit in one capability literal function (F135 capabilities_structured_2, then F22 capabilities_text_2, both numbered in gen7 and unchanged by the first batch); no other node or function changes",
+  "source_authority": "Native exact-root batches (const) applied by native edit with mandatory verify after each record",
+  "compiler": "native/xax-dependency.json",
+  "base": {
+    "path": "native/xax-mcp-native-gen7.xax",
+    "bytes": 1294776,
+    "sha256": "d89994accca264deda8704cddf80f54b0d9d676aac0b0acf1df44fbac14d7ede",
+    "root": "2b3364996099eee48af0b476a00bbe217effaa5908e475e32bf2aca75561fae8"
+  },
+  "records": [
+    {
+      "path": "native/transactions/20261218-xax-pin/01-capabilities_structured_2.batch",
+      "bytes": 258,
+      "sha256": "300a545ff45b35a003c440f116ef30f432b902c4db4a754c89e1992388909d64",
+      "base_root": "2b3364996099eee48af0b476a00bbe217effaa5908e475e32bf2aca75561fae8",
+      "result_root": "178870a8b0a490a016312f47b7a5ffd9333b868e8bcf9b180f4de4eccc627595",
+      "result": {
+        "bytes": 1294776,
+        "sha256": "84d21b2efe5a9a1f665d49cc26993e287b14210d552e13f6c0a0b861e8dadfac"
+      }
+    },
+    {
+      "path": "native/transactions/20261218-xax-pin/02-capabilities_text_2.batch",
+      "bytes": 257,
+      "sha256": "b4cfea0d49d2fde0b778d2db01ed51f40efd1a68f0a4759e56af033933b98b38",
+      "base_root": "178870a8b0a490a016312f47b7a5ffd9333b868e8bcf9b180f4de4eccc627595",
+      "result_root": "7419cb32134778989ee5d6f3474de729444a846efc69ce72aa0012b572c2a8cf",
+      "result": {
+        "bytes": 1294776,
+        "sha256": "c28771db5eba4d99c6e62da70b7130aecaa68dcf5f1825977f712b98491db711"
+      }
+    }
+  ],
+  "final": {
+    "path": "native/xax-mcp-native-gen8.xax",
+    "bytes": 1294776,
+    "sha256": "c28771db5eba4d99c6e62da70b7130aecaa68dcf5f1825977f712b98491db711",
+    "root": "7419cb32134778989ee5d6f3474de729444a846efc69ce72aa0012b572c2a8cf"
+  }
+}

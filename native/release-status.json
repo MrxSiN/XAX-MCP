@@ -1,7 +1,7 @@
 {
   "schema": "xax-mcp-release-status-v1",
   "server_version": "0.10.0+native",
-  "recorded": "2026-12-06",
+  "recorded": "2026-12-18",
   "release_ready": false,
   "full_mission_complete": false,
   "executor_input_argv_increment": {
@@ -26,7 +26,7 @@
     "clean_package_evidence": "docs/evidence/native-executor-clean-package-20261101.json"
   },
   "supported_path": "EXECUTED: native Windows exact-root construction, verified publication, pinned build, confined current-artifact execution with binary stdin, explicit argv, separate exact streams and actual resource observations",
-  "embedded_xax_pin": "b9108b768c86eeb1c266f1fbc3ed818e183e3a23",
+  "embedded_xax_pin": "3762d8b4b382b447a671582c266317bb689785ba",
   "native_contract": "xax-native-file-v1",
   "platform": "windows-x86_64 (host); targets windows-x86_64 and android-libxposed",
   "resolved_findings": [
@@ -65,17 +65,17 @@
     {
       "path": "native/xax-mcp-native-snapshot.xax",
       "bytes": 1295055,
-      "sha256": "95e7e885a44ff2c45b8f54ce7dbe8fb078e4dd02fe3cc6b6d70551df3b02b879"
+      "sha256": "fcdefabadcc33319f5bafd4dc0ba1ab139f6f45e330a010309722077ececf1c1"
     },
     {
       "path": "native/xax-mcp-native.exe",
-      "bytes": 411648,
-      "sha256": "0f1135eeac61cd02349d727c90808eeb4547ddefe9db38dde563a2cc855d1e12"
+      "bytes": 411136,
+      "sha256": "d085aecb208ac95f3dce22a946b7cf6d54fb93dda86eb7c0a43ef32b3ecd37ff"
     },
     {
       "path": "native/xax-mcp-native.prov",
       "bytes": 268,
-      "sha256": "43be7b592f796cf71ff48ea8a5bbccb196e70d586c306f955149e79842fe3ecd"
+      "sha256": "27530a13cd2654598dea5b33939dbe72dcd829dccf8e4ee21d485137399d59c2"
     },
     {
       "path": "native/xax-mcp-sandbox-gen0.xax",
@@ -131,13 +131,18 @@
       "path": "native/xax-mcp-native-gen6.xax",
       "bytes": 1294774,
       "sha256": "21a0de828481b709fcbd3195a16a4899291cfc74cf8bc3e5b4771fb67629d0b3"
+    },
+    {
+      "path": "native/xax-mcp-native-gen7.xax",
+      "bytes": 1294776,
+      "sha256": "d89994accca264deda8704cddf80f54b0d9d676aac0b0acf1df44fbac14d7ede"
     }
   ],
   "readiness": "docs/WINDOWS_READINESS.md",
   "authoritative_sources": {
     "server": {
-      "path": "native/xax-mcp-native-gen7.xax",
-      "root": "2b3364996099eee48af0b476a00bbe217effaa5908e475e32bf2aca75561fae8"
+      "path": "native/xax-mcp-native-gen8.xax",
+      "root": "7419cb32134778989ee5d6f3474de729444a846efc69ce72aa0012b572c2a8cf"
     },
     "sandbox": {
       "path": "native/xax-mcp-sandbox-gen1.xax",
@@ -422,6 +427,34 @@
     "previous_pin": "f09abd4dd9b808420612f6bacb8ca18420f31d91 (release 0049)",
     "new_pin": "b9108b768c86eeb1c266f1fbc3ed818e183e3a23 (release 0052)",
     "evidence": "docs/evidence/xax-pin-release-0052-20261206.json",
+    "re_recorded": [
+      "native/xax-mcp-native.exe",
+      "native/xax-mcp-native.prov",
+      "native/xax-mcp-native-snapshot.xax",
+      "tests/protocol/readonly.responses.ndjson (capabilities line: pinned_commit only)"
+    ],
+    "unchanged_under_new_seed": [
+      "all historical transaction replays",
+      "native/xax-mcp-sandbox.exe, .prov and snapshot",
+      "tests/security/executor-input probes",
+      "tests/security/timeout/timeout.exe",
+      "tests/android-libxposed APKs"
+    ],
+    "not_claimed": [
+      "hosted CI run at the time of recording",
+      "large libxposed module build through the server",
+      "release readiness"
+    ]
+  },
+  "xax_pin_increment_0057": {
+    "recorded": "2026-12-18",
+    "status": "EXECUTED locally; release acceptance false",
+    "source": "native/xax-mcp-native-gen8.xax (gen7 plus two verified const batches that set the pinned commit in xax_capabilities)",
+    "transactions": "native/transactions/20261218-xax-pin/manifest.json",
+    "dependency": "native/xax-dependency.json",
+    "previous_pin": "b9108b768c86eeb1c266f1fbc3ed818e183e3a23 (release 0052)",
+    "new_pin": "3762d8b4b382b447a671582c266317bb689785ba (release 0057)",
+    "evidence": "docs/evidence/xax-pin-release-0057-20261218.json",
     "re_recorded": [
       "native/xax-mcp-native.exe",
       "native/xax-mcp-native.prov",

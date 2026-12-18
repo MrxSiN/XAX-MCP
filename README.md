@@ -1,6 +1,10 @@
 # XAX-MCP
 
-2026-12-06: the default server is now gen7, built with XAX release 0052 (`b9108b7`, pin in
+2026-12-18: the default server is now gen8, built with XAX release 0057 (`3762d8b`, pin in
+[native/xax-dependency.json](native/xax-dependency.json)) instead of `b9108b7` (release 0052). Gen8 is gen7 with
+only the reported pin changed. See [the record](docs/XAX_PIN_RELEASE_0057_20261218.md).
+
+2026-12-06: the default server was gen7, built with XAX release 0052 (`b9108b7`, pin in
 [native/xax-dependency.json](native/xax-dependency.json)) instead of `f09abd4` (release 0049). Gen7 is gen6 with
 only the reported pin changed. See [the record](docs/XAX_PIN_RELEASE_0052_20261206.md).
 

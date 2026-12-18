@@ -1,5 +1,13 @@
 # Evidence and claim labels
 
+## 2026-12-18 — gen8: XAX pin moved to release 0057
+
+[Record](evidence/xax-pin-release-0057-20261218.json): with the release 0057 Windows seed (`ead142ec…`), all eight
+`windows-native` CI steps passed locally: EXECUTED. Every historical transaction chain replays to the same stores; the
+sandbox, executor probes, timeout fixture and libxposed APKs rebuild byte for byte. The server (`.exe`, `.prov`,
+snapshot) has new bytes: the new compiler already changes gen7's executable, and the pin string changes the rest. It
+rebuilds identically twice. Hosted CI: runs on the pull request. See [the record](XAX_PIN_RELEASE_0057_20261218.md).
+
 ## 2026-12-06 — gen7: XAX pin moved to release 0052
 
 [Record](evidence/xax-pin-release-0052-20261206.json): with the release 0052 Windows seed (`bc5c35ea…`), all eight
