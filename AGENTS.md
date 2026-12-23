@@ -90,37 +90,32 @@ atomic publication, broader alias/security gates and crash ACL/cache cleanup sta
 open; this source does not combine the inspection-output pin or promote a release.
 New acceptance is `docs/evidence/native-jvm-mutation-20261113.json`.
 
-<!-- ecosystem-policy v1 (2026-11-13): identical in every MrxSiN first-party repository. Change it everywhere in one coordinated set of PRs, never in one repository alone. -->
-Since 2026-11-15 the default server is gen4: gen3 plus a native capability transaction, built with the XAX pin in
-`native/xax-dependency.json`. It builds and edits libxposed module APKs and reports the `android-libxposed` target;
-the `windows-native` CI step for `tests/android-libxposed/` checks it against XAX's own builds byte for byte. The 20261112 Android ARM64 and
-inspection-pin previews keep their original compiler in `native/preview-20261112-dependency.json`. Release flags stay
-false. Read `docs/NATIVE_ANDROID_LIBXPOSED_20261115.md`.
+<!-- ecosystem-policy:begin version=2.0.0 repository=XAX-MCP -->
 
-Since 2026-11-29 the default server is gen5: gen4 plus two native batches so `xax_transaction` and `xax_construct`
-also accept a native xaxc batch (`R <root CID>` first). Same XAX pin. Read `docs/NATIVE_BATCHES_20261129.md`.
+Canonical: https://github.com/MrxSiN/.github/blob/main/ECOSYSTEM_POLICY.md (verify current version).
 
-Since 2026-12-03 the default server is gen6: gen5 built with XAX release 0049 (`native/xax-dependency.json`); two
-const batches change only the pin `xax_capabilities` reports. Read `docs/XAX_PIN_RELEASE_0049_20261203.md`.
+## Universal rules
 
-Since 2026-12-06 the default server is gen7: gen6 built with XAX release 0052, the same two constants set to the new
-pin. Read `docs/XAX_PIN_RELEASE_0052_20261206.md`.
+- **Authority:** All humans, agents and automation MUST follow this policy, applicable project/family rules and scoped `AGENTS.md`. Local rules may strengthen but not weaken it; stop and ask on conflicts. Classify unknown repositories before development.
+- **Ownership:** XAX owns semantic graphs, verification, compilation, ABI and backends; BBC owns Brainfuck frontend, BFX and optimization; XAX-MCP owns MCP transport, tools, permissions and agent integration. Consumers own domain logic. No duplicated toolchains, reversed ownership or circular dependencies.
+- **Languages:** New/replaced production logic MUST use the project's designated XAX/Brainfuck architecture. Existing legacy code is not permission to extend it. No alternative language, hidden executable tooling or generated-source workaround. Assets, declarative formats and authorized retained code follow project rules.
+- **No hardcoding:** Discover, derive or configure dynamic values; prohibit secrets, machine/toolchain paths, device IDs, obfuscated host symbols, brittle offsets, undocumented magic numbers, duplicated settings and assumed capabilities. Validate discovery; reject ambiguity safely. Define documented invariant specification/ABI/protocol constants, stable public identifiers, test fixtures and exact dependency pins once; never disguise dynamic values as constants.
+- **Upstream issue → STOP → ASK:** If required XAX, BBC or XAX-MCP functionality is missing, unsupported, incomplete, incorrect or regressed, verify against latest upstream, identify its owner, search existing reports and open an issue (or reference/update an equivalent one). Include exact SHAs, reproduction, expected/actual behavior, evidence and impact. Record the URL, mark the entire task `BLOCKED-UPSTREAM`, stop implementation and ask the owner whether to continue. No automatic fixes, shims, private patches, language fallback, feature omission or downgrades. If reporting fails, supply proposed issue text and remain blocked; report security issues privately. Resume only with explicit recorded authorization; approval to resume does not waive other rules.
+- **Always latest, always pinned:** Every BBC/XAX consumer (and XAX-MCP where used) MUST use the latest official default-branch commit, pinned by exact SHA in an authoritative machine-readable manifest. Check upstream at task start, before completion and release; update pins, rebuild and verify actual artifact identities. No stale pins, floating refs or silent downgrades. Recheck and retest if upstream advances; stop if freshness is unverifiable. Incompatibility invokes the upstream stop rule. Historical pins are for labeled historical replay only.
+- **Three-repository development:** Any development task in XAX, BBC or XAX-MCP MUST include all three: obtain latest heads, read instructions/specs, assess impact, implement necessary changes in owning repos, synchronize pins/interfaces/docs/examples/artifacts and run relevant regression and integration tests. Record tested SHAs and justify unchanged repos; no artificial edits or commits. Use linked PRs and exact candidate SHAs for pre-merge integration; merge in dependency order, then repin to actual latest upstream heads, rebuild and reverify. Do not declare completion until all three are consistent and verified. Newly discovered upstream blockers trigger the stop rule even within an owner-requested task; explicit authorization to resolve a reported issue covers only that issue.
+- **Engineering:** Apply SOLID, DRY, KISS, YAGNI, Law of Demeter, Separation of Concerns and Boy Scout Rule. Prefer correctness, compatibility and safety before optimization; avoid scope creep. Measure performance against comparable baselines and verify behavior parity.
+- **Security:** Private vulnerability reporting, least privilege, input validation, sandbox integrity, sanitized logs and user privacy. No secret exposure, concealment, attestation spoofing or security bypass. Fail safely; preserve legitimate host behavior, fail closed for authorization/integrity checks.
+- **Evidence:** Record exact source/toolchain SHAs, artifact hashes, environment, commands, results and limitations. Distinguish EXECUTED, MEASURED, NOT RUN and BLOCKED; distinguish compile, emulator and physical-device results. Preserve historical evidence; no fabricated results or readiness claims based on builds alone. Verify provenance, signing and reproducibility where applicable.
+- **Git:** Work on branches; preserve unrelated edits. Use configured identity, plain commit/PR titles and no AI attribution. Link issues and PRs, document checks and blockers; owner reviews/merges. No direct default-branch pushes, force pushes, history rewrites or unauthorized releases. Update specs/docs at their authoritative source.
+- **Policy sync:** Keep applicable canonical sections in marked root `AGENTS.md` blocks; preserve and reconcile local instructions. Synchronize affected repos in linked PRs. Exceptions require explicit owner approval, scope, rationale, approval link and expiry/review condition; no self-approved exceptions or weakening security, evidence or integrity.
 
-Since 2026-12-18 the default server is gen8: gen7 built with XAX release 0057, the same two constants set to the new
-pin. The new compiler gives the server new bytes; the sandbox and fixtures are unchanged. Read
-`docs/XAX_PIN_RELEASE_0057_20261218.md`.
+## Family: Core tooling
+- Preserve canonical XAX graphs, verified mutations, bootstrap provenance and deterministic artifacts; test semantic equivalence, validation failures, boundaries and affected targets across the three repos.
+- New capabilities require execution and conformance evidence, not generated code or compilation alone; coordinate public format/API migrations.
 
-## Ecosystem rules (v1)
+## Project: XAX-MCP
+- XAX-only deployed runtime; schemas, regression data and packaging retain required formats. No adapter-side workload logic. Use verified workspace transactions and synchronize `native/xax-dependency.json`, CI refs and artifact identity.
+- Verify tool/protocol contracts, isolation, permissions, cancellation and native/install readiness; keep experimental candidates separate from production.
 
-Shared by MrxSiN's first-party repositories. Any other rule in this file that is stricter or more specific to this repository wins.
+<!-- ecosystem-policy:end -->
 
-- **Who owns what.** XAX owns the semantic graph, verifier, compiler, ABIs, backends, targets and artifacts. BBC owns the Brainfuck frontend, BFX and Brainfuck-specific optimization. XAX-MCP owns MCP transport, tool schemas, sandbox and permissions. Dependencies point one way: consumers -> XAX-MCP / BBC -> XAX.
-- **New production logic** is XAX, or Brainfuck + XAX, wherever the toolchains reach the target; this repository's own language rules say where that is. Existing code in other languages is tracked migration debt, not permission to add more. Declarative config, assets, fixtures and licenses are not code to convert.
-- **Upstream first.** When a toolchain lacks something this repository needs: reproduce it on the toolchain's latest `main`, search its issues and PRs, then fix a small bounded gap with a PR in the owning repository, or open (or link) an issue for a large one and mark only the affected work blocked-upstream. No consumer-side shims, private toolchain forks or local toolchain patches.
-- **Pins.** Build against exact toolchain commits, recorded in one machine-readable place. Check the toolchains' latest commits before nontrivial work; move a pin by reviewed PR once checks pass, and write down why when an older pin stays.
-- **No hardcoding** of secrets, personal or machine paths, toolchain locations, obfuscated host names or version-specific offsets. Machine-local paths belong in your own `~/.claude/CLAUDE.md` or `CLAUDE.local.md`, never in the repository. Specification constants (opcodes, ABI layouts, protocol markers, security limits) are fine when named and documented.
-- **Design.** SOLID, DRY, KISS, YAGNI, Law of Demeter, Boy Scout Rule and Separation of Concerns, applied with judgment. They never override correctness, safety, verified state or evidence quality.
-- **Evidence.** Report only what actually ran: EXECUTED, MEASURED, NOT RUN or BLOCKED, with the reason. Emulator, Wine or qemu runs are not device runs. Never rewrite old evidence; add new.
-- **Git.** Work on a branch from the default branch and land it by pull request; the owner reviews and merges. No force-push to the default branch, no history rewrites. No AI attribution in commits, PRs or comments; commits use the repository's git identity. PR titles say what changed in plain words.
-- **Security.** Report vulnerabilities privately, never in a public issue. Never print or commit tokens.
-<!-- /ecosystem-policy v1 -->
