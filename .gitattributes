@@ -78,6 +78,7 @@ native/transactions/20261129-native-batches/*.batch -text whitespace=cr-at-eol
 native/transactions/20261203-xax-pin/*.batch -text whitespace=cr-at-eol
 native/transactions/20261206-xax-pin/*.batch -text whitespace=cr-at-eol
 native/transactions/20261218-xax-pin/*.batch -text whitespace=cr-at-eol
+native/transactions/20261225-xax-pin/*.batch -text whitespace=cr-at-eol
 tests/native-batch/*.xax binary
 tests/native-batch/*.edit binary
 tests/native-batch/* -text
