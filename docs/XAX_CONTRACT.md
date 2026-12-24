@@ -58,5 +58,5 @@ Since `f38cbeea2b90e9b6a580417ce7efaa7d3d75a183`, this is upstream's `linux-x86_
 - `xax_linux.run_linux_executable` is marked "test harness only" upstream, so XAX-MCP runs artifacts with its
   own sandbox instead.
 
-XAX-MCP adds only transport framing on top (`xax-mcp-io-v1`, [TOOLS.md](TOOLS.md#xax_execute)). Gaps and the
+XAX-MCP adds only transport framing on top (`xax-mcp-io-v1`, [TOOLS.md](TOOLS.md)). Gaps and the
 smallest proposed upstream interfaces are in [UPSTREAM_PROPOSALS.md](UPSTREAM_PROPOSALS.md).
