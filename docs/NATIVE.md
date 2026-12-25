@@ -1,11 +1,11 @@
 # Native XAX server 0.10.0
 
-Current server source is gen9: gen3 with the [configured-path guard](NATIVE_HOST_PATH_GUARD.md), the
+Current server source is gen10: gen3 with the [configured-path guard](NATIVE_HOST_PATH_GUARD.md), the
 [android-libxposed capability transaction](NATIVE_ANDROID_LIBXPOSED_20261115.md) (gen4) and the
 [native batch transaction](NATIVE_BATCHES_20261129.md) (gen5) and the XAX pin transactions
 [0049](XAX_PIN_RELEASE_0049_20261203.md) (gen6), [0052](XAX_PIN_RELEASE_0052_20261206.md)
-(gen7), [0057](XAX_PIN_RELEASE_0057_20261218.md) (gen8) and
-[0060](XAX_PIN_RELEASE_0060_20261225.md) (gen9), built with the XAX pin in
+(gen7), [0057](XAX_PIN_RELEASE_0057_20261218.md) (gen8),
+[0060](XAX_PIN_RELEASE_0060_20261225.md) (gen9) and [0061](XAX_PIN_RELEASE_0061_20261225.md) (gen10), built with the XAX pin in
 [xax-dependency.json](../native/xax-dependency.json).
 The gen2 stdin/argv increment remains the historical base of that exact-root chain.
 
@@ -24,7 +24,7 @@ Authoritative canonical sources:
 
 | Program | Source | Root |
 |---|---|---|
-| Server | `native/xax-mcp-native-gen9.xax` | `e6e78824faaaeb15861716bd2d94cde79625249319715c67b8b062311eeb3fdd` |
+| Server | `native/xax-mcp-native-gen10.xax` | `9a14c1f48969292c88c973d56c009f57791075438465cdbf0ab7f6aabc9b1880` |
 | Launcher | `native/xax-mcp-sandbox-gen1.xax` | `d378055b3c4c490c667db8d7f61b2d871f4bb3b8701ae54e5dc5308037904dff` |
 
 Older stores and construction JSON are historical references. Executable changes
