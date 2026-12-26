@@ -1,0 +1,87 @@
+{
+  "schema": "xax-mcp-evidence-v1",
+  "recorded": "2026-12-25",
+  "subject": "Default server XAX pin moved from 8960ccc (release 0060, rotation 0060-2) to 8c1773c (release 0061)",
+  "host": "Windows 11 Pro 10.0.26300, PowerShell 7.7.1 (local)",
+  "compiler": {
+    "commit": "8c1773c3a58044fc9983ddf8b97d9d372159f319",
+    "path": "compiler/bootstrap/windows/xaxc-windows-x86_64.exe",
+    "sha256": "8490916f28f526d188f2522910b7e530b615cb48d11d51384fe5c3534f70baed",
+    "bytes": 25543680
+  },
+  "upstream_heads": {
+    "XAX": "8c1773c3a58044fc9983ddf8b97d9d372159f319",
+    "BBC": "c7c7f19 (XAX-MCP does not use BBC; not run. Its own pin of release 0061 is MrxSiN/BBC#39)"
+  },
+  "transactions": "native/transactions/20261225-xax-pin-0061/manifest.json",
+  "source": {
+    "path": "native/xax-mcp-native-gen10.xax",
+    "root": "9a14c1f48969292c88c973d56c009f57791075438465cdbf0ab7f6aabc9b1880"
+  },
+  "artifacts": [
+    {
+      "path": "native/xax-mcp-native-gen10.xax",
+      "bytes": 1294776,
+      "sha256": "df2fe2caa5f2977d6fb8106050a5469ac3671985169243b9a73ba46154fb6f0a"
+    },
+    {
+      "path": "native/xax-mcp-native-snapshot.xax",
+      "bytes": 1295055,
+      "sha256": "14436082446913522c6053a900bcdd53679145c764cf41ca5a2613a1940d20e5"
+    },
+    {
+      "path": "native/xax-mcp-native.exe",
+      "bytes": 417280,
+      "sha256": "21b5ba49a2df26958874aedfb60be181a3bde866481188652cd357a90f12afac"
+    },
+    {
+      "path": "native/xax-mcp-native.prov",
+      "bytes": 268,
+      "sha256": "dd3e6578095c25d9ff8504c76526fbe08a14663f35c32f17d69915c053e1883b"
+    },
+    {
+      "path": "native/xax-mcp-sandbox.exe",
+      "bytes": 150528,
+      "sha256": "9e517e749ceb9b4c7ae4050564d0ceb13d533d690bebf4c51e826381c8dbe8ab"
+    },
+    {
+      "path": "native/xax-mcp-sandbox.prov",
+      "bytes": 268,
+      "sha256": "9b1f38de32bf9a6ddd5319bcf757bfe77e8286641d03180f12b18a2dc7e3060b"
+    }
+  ],
+  "ci_steps_local": {
+    "status": "EXECUTED",
+    "result": "8 of 8 passed",
+    "steps": [
+      "Replay semantic transactions and rebuild native programs twice: 46 base + 19 increment edits, probes, two identical builds of each executor",
+      "Build, construct and rebuild a libxposed module through the native server: 4 records; APKs equal the fixtures; capabilities report the new pin",
+      "Accept native xaxc batches through the native server: 12 records (gen4->gen5->gen6->gen7->gen8->gen9->gen10)",
+      "Replay read-only STDIO protocol golden responses",
+      "Construct, build, confine, reject invalid requests and isolate clients: 92 checks",
+      "Verify native sandbox timeout enforcement",
+      "Replay and rebuild Android and inspection-pin previews (their own af376e8 compiler)",
+      "Assemble the native-only Windows preview package"
+    ]
+  },
+  "unchanged_under_new_seed": [
+    "all historical transaction replays",
+    "native/xax-mcp-sandbox-snapshot.xax",
+    "13 of 15 tests/security/executor-input probes",
+    "tests/security/timeout/timeout.exe",
+    "tests/android-libxposed APKs"
+  ],
+  "changed_under_new_seed": [
+    "native/xax-mcp-sandbox.exe and .prov (filler only)",
+    "tests/security/executor-input/output-boundary-1-probe and quote-probe .exe and .prov (filler only)",
+    "native/xax-mcp-native.exe built from gen9: filler only (the same 73,417 instructions)"
+  ],
+  "not_run": [
+    "hosted CI (runs on the pull request)",
+    "the windows-jvm and windows-jvm-mutation jobs (their compilers did not move)",
+    "large libxposed module build through the server (no fixture)",
+    "whether a declining native build now writes a diagnostic",
+    "the memory-commit and compiler-descendants fixtures: their committed programs belong to older records and were not rebuilt for this pin"
+  ],
+  "release_ready": false
+}

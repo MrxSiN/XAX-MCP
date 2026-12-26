@@ -20,13 +20,13 @@
         },
         {
           "path": "tests/security/executor-input/quote-probe.exe",
-          "bytes": 2560,
-          "sha256": "a3feaa39f0ebf2e70304bb649cbb416e3a42124d2233a5d2e90023a8e7294d37"
+          "bytes": 3072,
+          "sha256": "0899b0f9bebd814137e7bfffb10f1f8186e5b7e835bbbade955709d3150f23c3"
         },
         {
           "path": "tests/security/executor-input/quote-probe.prov",
           "bytes": 268,
-          "sha256": "14ad195395b7843cc4bad77b787a3678e68dfe51b2f35aa06e2267de97dc6c17"
+          "sha256": "07284aa521c11903a5b714a051b3c5b612e9e905ced9acc0440b1e6bb5cca599"
         }
       ]
     },
@@ -203,12 +203,12 @@
         {
           "path": "tests/security/executor-input/output-boundary-1-probe.exe",
           "bytes": 1536,
-          "sha256": "3100a7816c37f139c88143dc08a0920dccc39ffb76ca1f4777ac3d3a15707886"
+          "sha256": "2824da44b5b4f71a26caea06fe64378f18022bafe1b65e9c8616f6966d3d51c0"
         },
         {
           "path": "tests/security/executor-input/output-boundary-1-probe.prov",
           "bytes": 268,
-          "sha256": "6c782de4847d80191a203cb486d7d17651076e66e992040fe659aba677325c8e"
+          "sha256": "0fe256c91c041821e5a29a1f172748861acd148358509ca287fee50e5fc0b448"
         }
       ]
     },

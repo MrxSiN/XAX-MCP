@@ -1,5 +1,12 @@
 # Evidence and claim labels
 
+## 2026-12-25 — gen10: XAX pin moved to release 0061
+
+[Record](evidence/xax-pin-release-0061-20261225.json): with the release 0061 Windows seed (`8490916f…`), all eight
+`windows-native` CI steps passed locally: EXECUTED. The historical transaction chains replay to the same stores. The
+sandbox and two probes have new bytes: the same instructions with other filler, because the compiler now places short
+loops. Hosted CI: runs on the pull request. See [the record](XAX_PIN_RELEASE_0061_20261225.md).
+
 ## 2026-12-25 — gen9: XAX pin moved to release 0060
 
 [Record](evidence/xax-pin-release-0060-20261225.json): with the release 0060 Windows seed (`e782bfcd…`), all eight

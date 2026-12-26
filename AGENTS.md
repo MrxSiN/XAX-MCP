@@ -59,7 +59,7 @@ Final-source acceptance completed on 2026-11-12; see
 installed backend and active desktop read-only evidence. The prior paused handoff
 is superseded by `REMAINING_MCP_TASKS.md`; default Gen3 and release flags stay unchanged.
 
-Current native pin: see `native/xax-dependency.json` (`xax-native-file-v1`); sources are `native/xax-mcp-native-gen9.xax` and `native/xax-mcp-sandbox-gen1.xax`. The 20261110-host-paths manifest extends native replay through the configured-path guard. Binary stdin/argv are implemented within host bounds; JSON xax-construct-v1 and full CUM prepare remain unsupported. Full mission readiness is false.
+Current native pin: see `native/xax-dependency.json` (`xax-native-file-v1`); sources are `native/xax-mcp-native-gen10.xax` and `native/xax-mcp-sandbox-gen1.xax`. The 20261110-host-paths manifest extends native replay through the configured-path guard. Binary stdin/argv are implemented within host bounds; JSON xax-construct-v1 and full CUM prepare remain unsupported. Full mission readiness is false.
 
 The 20261112 JVM preview is separate: read `docs/NATIVE_JVM_20261112.md`,
 `native/jvm-dependency.json` and `native/candidates/20261112-jvm/checkpoints.json`.
